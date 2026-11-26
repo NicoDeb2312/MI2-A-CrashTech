@@ -4,3 +4,4 @@
 #include <string.h>
 #include <time.h>
 #include "constants.h"
+#include "structure.h"
