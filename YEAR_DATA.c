@@ -1,6 +1,6 @@
-#include "libraries.hi"
+#include "libraries.h"
 
-void remplir(Year tab[], File* f){
+void remplir(Year tab[] , FILE* f){
     int annee;
     int c;
     char supp[4];
@@ -21,8 +21,8 @@ void remplir(Year tab[], File* f){
         idea[j] = c;
         j++;
     }
-    if(atoi(idea) > Year[annee - 2005].nb_crash){
-        Year[annee - 2005].nb_crash = atoi(idea);
+    if(atoi(idea) > tab[annee - 2005].nb_crash){
+        tab[annee - 2005].nb_crash = atoi(idea);
     }
 
     for(int i = 0; i < 3; i++){
@@ -30,11 +30,11 @@ void remplir(Year tab[], File* f){
         }
     }
     int severity = atoi(fgetc(f));
-    Year[annee - 2005].severity[severity-1]++;
+    tab[annee - 2005].severity[severity-1]++;
 }
 
 void YEAR_DATA(char* name){
-    File* f;
+    FILE* f;
     f = fopen(name, "r");
     if(f == NULL){
         printf("Erreur : fichier introuvable\n");
