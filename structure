@@ -1,4 +1,9 @@
+typedef struct Personne{
+    int age;
+    int type;
+    int sexe;
 
+}Personne;
 
 typedef struct YEAR{
     int year;
