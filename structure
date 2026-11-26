@@ -1,0 +1,7 @@
+
+
+typedef struct YEAR{
+    int year;
+    int nb_crash;
+    int severity[4]; 
+} YEAR;
