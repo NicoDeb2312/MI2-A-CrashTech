@@ -1,36 +1,43 @@
 #include "libraries.h"
 
 void remplir(Year tab[] , FILE* f){
-    int annee;
-    int c;
-    char supp[4];
-    char idea[8];
-    int j = 0;
-    int max;
-    for(int i = 0; i<4;i++){
-        tab[i].year = 2005 + i;
+    if(f == NULL){
+        printf("Erreur : fichier introuvable\n");
+        return;
     }
-    while(c =(fgetc(f) != ';')){
-     supp[j] = c;
-     j++;
-    }
-    annee = atoi(supp);
-    j = 0;
-
-    while(c =(fgetc(f) != ';')){
-        idea[j] = c;
-        j++;
-    }
-    if(atoi(idea) > tab[annee - 2005].nb_crash){
-        tab[annee - 2005].nb_crash = atoi(idea);
-    }
-
-    for(int i = 0; i < 3; i++){
-        while(c =(fgetc(f) != ';')){
+    for(int i = 0; i<20;i++){
+        tab[i].year = FIRST_YEAR + i;
+        tab[i].nb_crash = 0;
+        for(int j = 0; j<4; j++){
+            tab[i].severity[j] = 0;
         }
     }
-    int severity = atoi(fgetc(f));
-    tab[annee - 2005].severity[severity-1]++;
+    int year;
+    int id;
+    int severity;
+    char ligne[85];
+    int num = 0;
+    while(fgets(ligne, 85, f) != NULL){
+        num++;
+        if(fscanf(f, "%d;%d;*%d;*%d;*%d;%d;*%d;*%d;*%d", &year, &id, &severity)!=3 && num !=1){
+            printf("Ligne %d non valide!\n", num);
+        }
+        else if(year < FIRST_YEAR || year > LAST_YEAR){
+            printf("Année %d invalide !\n", year);
+        }
+        else{
+            if(id > tab[year - FIRST_YEAR].nb_crash){
+                tab[year - FIRST_YEAR].nb_crash = id;
+            }
+
+            if(severity >= 1 && severity <= 4){
+                tab[year - FIRST_YEAR].severity[severity-1]++;
+            }
+            else{
+                printf("Severity non valide pour accident id=%d année=%d !\n", id, year);
+            }
+        }
+    }
 }
 
 void YEAR_DATA(char* name){
@@ -38,15 +45,9 @@ void YEAR_DATA(char* name){
     f = fopen(name, "r");
     if(f == NULL){
         printf("Erreur : fichier introuvable\n");
-        return 0;
+        return;
     }
     Year tab[20];
-    
-    
-        
-
-
-
-    
+    remplir(tab, f);
 }
 
