@@ -17,10 +17,13 @@ typedef struct Victime{
 typedef struct Vehicle{
     int vehicle_id;
     int purpose;
-    Victime v;
+    Victime tete_vic;
     struct Vehicle* suivant;
 }Vehicle;
 
 typedef struct CRASH{
-
-}
+    int cle;
+    Vehicle tete_vec;
+    struct CRASH* fg;
+    struct CRASH* fd;
+}CRASH;
