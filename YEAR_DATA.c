@@ -19,10 +19,10 @@ void remplir(Year tab[] , FILE* f){
     int num = 0;
     while(fgets(ligne, 85, f) != NULL){
         num++;
-        if(fscanf(f, "%d;%d;*%d;*%d;*%d;%d;*%d;*%d;*%d", &year, &id, &severity)!=3 && num !=1){
+        if(sscanf(ligne, "%d;%d;%*d;%*d;%*d;%d;%*d;%*d;%*d", &year, &id, &severity)!=3 && num !=1){
             printf("Ligne %d non valide!\n", num);
         }
-        else if(year < FIRST_YEAR || year > LAST_YEAR){
+        else if((year < FIRST_YEAR || year > LAST_YEAR) && num !=1){
             printf("Année %d invalide !\n", year);
         }
         else{
@@ -38,6 +38,8 @@ void remplir(Year tab[] , FILE* f){
             }
         }
     }
+    printf("Le nombre d'accident en %d est %d (%d,%d,%d,%d)\n", tab[0].year, tab[0].nb_crash, tab[0].severity[0], tab[0].severity[1], tab[0].severity[2], tab[0].severity[3]);
+    printf("Le nombre d'accident en %d est %d (%d,%d,%d,%d)\n", tab[5].year, tab[5].nb_crash, tab[5].severity[0], tab[5].severity[1], tab[5].severity[2], tab[5].severity[3]);
 }
 
 void YEAR_DATA(char* name){
