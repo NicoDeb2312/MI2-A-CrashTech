@@ -5,3 +5,22 @@ typedef struct YEAR{
     int nb_crash;
     int severity[4]; 
 } YEAR;
+
+typedef struct Victime{
+    int type;
+    int genre;
+    int age;
+    int gravite;
+    struct Victime* suivant;
+}Victime;
+
+typedef struct Vehicle{
+    int vehicle_id;
+    int purpose;
+    Victime v;
+    struct Vehicle* suivant;
+}Vehicle;
+
+typedef struct CRASH{
+
+}
