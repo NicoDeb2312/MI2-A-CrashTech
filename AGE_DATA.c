@@ -39,9 +39,35 @@ return debut;
 }
 
 int statistique(Age* chainonage){
+    int choix,condition;
+    int stats = 0;
+    int totalh = 0;
+    int totalf = 0;
+    int totalfcitoyen = 0;
+    Age *debut = chainonage;
     printf("Choisissez le type de statistique que vous voulez afficher :\n");
-    printf("")
+    printf(" Homme : tapez 1\n");
+    printf(" Femme : tapez 2\n");
+    scanf("%d", &choix);
+    printf("Voulez vous rajouter une condition");
+    printf(" Pieton : tapez 1\n");
+    printf(" Passager : tapez 2\n");
+    printf(" Conducteur : tapez 3\n");
+    printf("Aucune condition : tapez 4\n");
+    scanf("%d", &condition);
 
+    while(debut != NULL){
+        totalh += debut->nbHommes;
+        totalf += debut->nbFemmes;
+        debut = debut->suivant; 
+        if(debut ->)
+    }
+
+
+    if(choix == 1 && condition == 4){
+        stats = chainonage->nbHommes;
+
+    }
 
 
 }
