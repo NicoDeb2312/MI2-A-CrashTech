@@ -98,13 +98,15 @@ ChaineAge* insertion(ChaineAge* chainonage,
 
 int statistiques(ChaineAge* chainonage,int age,int type,int gender){
 float stats
-int choix;
+int choixgenre;
+choixtype;
     while(chainonage-> age != age){
         chainonage = chainonage->suivant;
     }
 printf("Choisissez le type de statistiques que vous voulez afficher :\n");
-printf("")
-
+printf("Veux tu les stats des hommes, femmes ou les deux ?\n");
+scanf("%d", &choix);
+printf("Veux tu les stats des piétons, passagers ou conducteurs ?\n");
 }
 
 AGE_DATA(char* name){
