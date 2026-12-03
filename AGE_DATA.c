@@ -1,75 +1,104 @@
 #include "libraries.h"
-Age* creation(int age, int nbPietons, int nbPassagers, int nbConducteurs, int nbHommes, int nbFemmes){
-    Age* newAge = malloc(sizeof(Age));
+
+//indice du tableau: PIETONS 0 PASSAGERS 1 CONDUCTEURS 2 HOMMES 3 FEMMES 4
+//PIETONS_HOMMES 5 PIETONS_FEMMES 6 PASSAGERS_HOMMES 7 PASSAGERS_FEMMES 8 CONDUCTEURS_HOMMES 9 CONDUCTEURS_FEMMES 10
+
+ChaineAge* creation(int age) {
+
+    ChaineAge* newAge = malloc(sizeof(ChaineAge));
+
+    if (newAge == NULL) {
+        printf("Erreur allocation memoire\n");
+        exit(1);
+    }
+
     newAge->age = age;
-    newAge->nbPietons = nbPietons;
-    newAge->nbPassagers = nbPassagers;
-    newAge->nbConducteurs = nbConducteurs;
-    newAge->nbHommes = nbHommes;
-    newAge->nbFemmes = nbFemmes;
+
+    for (int i = 0; i < NB_INFOS; i++) {
+        newAge->donnees.infos[i] = 0;
+    }
+
     newAge->suivant = NULL;
+
     return newAge;
 }
 
-Age* insertion(Age* chainonage, int age, int nbPietons, int nbPassagers, int nbConducteurs, int nbHommes, int nbFemmes){
+ChaineAge* insertion(ChaineAge* chainonage,
+                    int age, int user_type, int gender) {
 
-    if(chainonage == NULL){
-        chainonage = malloc(sizeof(Age));
-        chainonage = creation(age, nbPietons, nbPassagers, nbConducteurs, nbHommes, nbFemmes);
-        return chainonage;
+    ChaineAge* debut = chainonage;
+
+    // liste vide -> creation du premier maillon
+    if (chainonage == NULL) {
+        chainonage = creation(age);
+        debut = chainonage;
     }
-    Arbre* debut = chainonage;
-    while (chainonage -> suivant != NULL){
-        
-    
-    if(chainonage -> age == age){
-        chainonage -> nbPietons += nbPietons;
-        chainonage -> nbPassagers += nbPassagers;
-        chainonage -> nbConducteurs += nbConducteurs;
-        chainonage -> nbHommes += nbHommes;
-        chainonage -> nbFemmes += nbFemmes;
-        return debut;
+
+    else {
+
+        // age existant ?
+        while (chainonage->suivant != NULL &&
+               chainonage->age != age) {
+
+            chainonage = chainonage->suivant;
         }
 
-    }
-Arbre newage = creation(age, nbPietons, nbPassagers, nbConducteurs, nbHommes, nbFemmes);
-chainonage -> suivant = newage;
-return debut;
+        // Si l'age n'existe pas, on cree un nouveau maillon
+        if (chainonage->age != age) {
 
-}
-
-int statistique(Age* chainonage){
-    int choix,condition;
-    int stats = 0;
-    int totalh = 0;
-    int totalf = 0;
-    int totalfcitoyen = 0;
-    Age *debut = chainonage;
-    printf("Choisissez le type de statistique que vous voulez afficher :\n");
-    printf(" Homme : tapez 1\n");
-    printf(" Femme : tapez 2\n");
-    scanf("%d", &choix);
-    printf("Voulez vous rajouter une condition");
-    printf(" Pieton : tapez 1\n");
-    printf(" Passager : tapez 2\n");
-    printf(" Conducteur : tapez 3\n");
-    printf("Aucune condition : tapez 4\n");
-    scanf("%d", &condition);
-
-    while(debut != NULL){
-        totalh += debut->nbHommes;
-        totalf += debut->nbFemmes;
-        debut = debut->suivant; 
-        if(debut ->)
+            chainonage->suivant = creation(age);
+            chainonage = chainonage->suivant;
+        }
     }
 
 
-    if(choix == 1 && condition == 4){
-        stats = chainonage->nbHommes;
+    // On met les informations dans le tableau
+    if (user_type == 1) {
 
+        chainonage->donnees.infos[1]++;
+
+        if (gender == 1)
+            chainonage->donnees.infos[8]++;
+
+        else if (gender == 2)
+            chainonage->donnees.infos[9]++;
     }
 
+    else if (user_type == 2) {
 
+        chainonage->donnees.infos[1]++;
+
+        if (gender == 1)
+            chainonage->donnees.infos[7]++;
+
+        else if (gender == 2)
+            chainonage->donnees.infos[8]++;
+    }
+
+    else if (user_type == 3) {
+
+        chainonage->donnees.infos[1]++;
+
+        if (gender == 1)
+            chainonage->donnees.infos[5]++;
+
+        else if (gender == 2)
+            chainonage->donnees.infos[6]++;
+    }
+
+    if (gender == 1)
+        chainonage->donnees.infos[3]++;
+
+    else if (gender == 2)
+        chainonage->donnees.infos[4]++;
+
+
+    return debut;
+}
+
+AGE_DATA(char* name){
+
+    return 0;
 }
 
 
@@ -78,39 +107,3 @@ int statistique(Age* chainonage){
 
 
 
-
-
-
-
-void Age_data(char* name){
-    File* f;
-    Age* age = malloc(sizeof(Age));
-    char c;
-    char phrase[10];
-    int a = 0;
-    int databirth;
-    int j = 0;
-    f = fopen(name, "r");
-            if(f == NULL){
-                printf("erreur : fichier introuvable\n");
-                return 1;
-            }
-for(int i = 0; i<7;i++){
-    while(c =(fgetc(f) != ';'));
-    
-}
-while(c =(fgetc(f) != ';')){
-    phrase[j] = c;
-    j++;
-}
-databirth = atoi(phrase);
-a = 2024 - databirth;
-
-
-
-
-
-
-
-
-}

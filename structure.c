@@ -1,16 +1,12 @@
-
-typedef struct AGE {
-    int age;
-
-    int nbPietons;
-    int nbPassagers;
-    int nbConducteurs;
-
-    int nbHommes;
-    int nbFemmes;
-
-    struct AGE* suivant;
+typedef struct InfoAge {
+    int infos[11];
 } Age;
+
+typedef struct ChaineAge{
+    int age;
+    InfoAge info;
+    struct ChaineAge* next;
+}ChaineAge;
 
 typedef struct YEAR{
     int year;
