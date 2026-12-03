@@ -96,6 +96,17 @@ ChaineAge* insertion(ChaineAge* chainonage,
     return debut;
 }
 
+int statistiques(ChaineAge* chainonage,int age,int type,int gender){
+float stats
+int choix;
+    while(chainonage-> age != age){
+        chainonage = chainonage->suivant;
+    }
+printf("Choisissez le type de statistiques que vous voulez afficher :\n");
+printf("")
+
+}
+
 AGE_DATA(char* name){
 
     return 0;
