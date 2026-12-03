@@ -19,22 +19,24 @@ void remplir(Year tab[] , FILE* f){
     int num = 0;
     while(fgets(ligne, 85, f) != NULL){
         num++;
-        if(sscanf(ligne, "%d;%d;%*d;%*d;%*d;%d;%*d;%*d;%*d", &year, &id, &severity)!=3 && num !=1){
-            printf("Ligne %d non valide!\n", num);
-        }
-        else if((year < FIRST_YEAR || year > LAST_YEAR) && num !=1){
-            printf("Année %d invalide !\n", year);
-        }
-        else{
-            if(id > tab[year - FIRST_YEAR].nb_crash){
-                tab[year - FIRST_YEAR].nb_crash = id;
+        if(num !=1){
+            if(sscanf(ligne, "%d;%d;%*d;%*d;%*d;%d;%*d;%*d;%*d", &year, &id, &severity)!=3){
+                printf("Ligne %d non valide!\n", num);
             }
-
-            if(severity >= 1 && severity <= 4){
-                tab[year - FIRST_YEAR].severity[severity-1]++;
+            else if(year < FIRST_YEAR || year > LAST_YEAR){
+                printf("Année %d invalide !\n", year);
             }
             else{
-                printf("Severity non valide pour accident id=%d année=%d !\n", id, year);
+                if(id > tab[year - FIRST_YEAR].nb_crash){
+                    tab[year - FIRST_YEAR].nb_crash = id;
+                }
+
+                if(severity >= 1 && severity <= 4){
+                    tab[year - FIRST_YEAR].severity[severity-1]++;
+                }
+                else{
+                    printf("Severity non valide pour accident id=%d année=%d !\n", id, year);
+                }
             }
         }
     }
