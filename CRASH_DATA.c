@@ -1,3 +1,5 @@
+#include "libraries.h"
+
 creerVictime(int type, int genre, int age, int gravite){
     Victime* New = malloc(sizeof(Victime));
     if(New = NULL) exit(1);
