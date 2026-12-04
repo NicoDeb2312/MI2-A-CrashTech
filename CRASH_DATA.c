@@ -41,17 +41,23 @@ void CRASH_DATA(char* name){
     }
     CRASH C = NULL;
 }
-VICTIME* InsertVICTIME(VICTIME* pV, int type, int genre, int age, int gravite) {
-    if(pV==NULL) return creerVICTIME(type,genre,age,gravite);
-    VICTIME* pCourant = pV;
+VICTIME* InsertVICTIME(VICTIME* pVi, int type, int genre, int age, int gravite) {
+    if(pVi==NULL) return creerVICTIME(type,genre,age,gravite);
+    VICTIME* pCourant = pVi;
 
     while(pCourant->suivant!=NULL) pCourant = pCourant->suivant;
     pCourant->suivant = creerVICTIME(type,genre,age,gravite);
 
-    return pV;
+    return pVi;
 }
-CRASH InsertVEHICULE() {
+CRASH InsertVEHICULE(VEHICULE* pVe, int vehicle_id, int purpose, VICTIME* tete_vic) {
+    if(pVe==NULL) return creerVEHICULE(vehicle_id, purpose, tete_vic);
+    VEHICULE* pCourant = pVe;
 
+    while(pCourant->suivant!=NULL) pCourant = pCourant->suivant;
+    pCourant->suivant = creerVEHICULE(vehicle_id, purpose, tete_vic);
+
+    return pVe;
 }
 CRASH InsertCRASH() {
 

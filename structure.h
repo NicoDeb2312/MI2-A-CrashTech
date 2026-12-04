@@ -9,19 +9,19 @@ typedef struct VICTIME{
     int genre;
     int age;
     int gravite;
-    struct Victime* suivant;
+    struct VICTIME* suivant;
 }VICTIME;
 
 typedef struct VEHICULE{
     int vehicle_id;
     int purpose;
-    Victime tete_vic;
-    struct Vehicle* suivant;
+    VICTIME* tete_vic;
+    struct VEHICULE* suivant;
 }VEHICULE;
 
 typedef struct CRASH{
     int cle;
-    Vehicle tete_vec;
+    VEHICULE* tete_vec;
     struct CRASH* fg;
     struct CRASH* fd;
 }CRASH;
