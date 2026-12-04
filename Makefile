@@ -3,7 +3,7 @@ all:crashTech
 main.o : main.c
 	gcc -c main.c -o main.o
 
-year_data.o : YEAR_DATA.c libraries.h year_data.h
+year_data.o : YEAR_DATA.c libraries.h 
 	gcc -c YEAR_DATA.c -o year_data.o
 
 crashTech: main.o year_data.o
