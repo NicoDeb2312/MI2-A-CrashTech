@@ -1,7 +1,7 @@
 #include "libraries.h"
 #include "fonctions_AVL.h"
 
-creerVICTIME(int type, int genre, int age, int gravite){
+VICTIME* creerVICTIME(int type, int genre, int age, int gravite){
     VICTIME* New = malloc(sizeof(VICTIME));
     if(New = NULL) exit(1);
     New->type = type;
@@ -12,7 +12,7 @@ creerVICTIME(int type, int genre, int age, int gravite){
     return New;
 }
 
-creerVEHICULE(int vehicle_id, int purpose, VICTIME* tete_vic){
+VEHICLE* creerVEHICULE(int vehicle_id, int purpose, VICTIME* tete_vic){
     VEHICULE* New = malloc(sizeof(VEHICULE));
     if(New = NULL) exit(2);
     New->vehicle_id = vehicle_id;
@@ -22,7 +22,7 @@ creerVEHICULE(int vehicle_id, int purpose, VICTIME* tete_vic){
     return New;
 }
 
-creerCRASH(int cle, VEHICULE* tete_vec, int age, int gravite){
+CRASH* creerCRASH(int cle, VEHICULE* tete_vec, int age, int gravite){
     CRASH* New = malloc(sizeof(CRASH));
     if(New = NULL) exit(3);
     New->cle = cle;
@@ -41,6 +41,7 @@ void CRASH_DATA(char* name){
     }
     CRASH C = NULL;
 }
+
 VICTIME* InsertVICTIME(VICTIME* pVi, int type, int genre, int age, int gravite) {
     if(pVi==NULL) return creerVICTIME(type,genre,age,gravite);
     VICTIME* pCourant = pVi;
@@ -50,7 +51,8 @@ VICTIME* InsertVICTIME(VICTIME* pVi, int type, int genre, int age, int gravite) 
 
     return pVi;
 }
-CRASH InsertVEHICULE(VEHICULE* pVe, int vehicle_id, int purpose, VICTIME* tete_vic) {
+
+VEHICULE* InsertVEHICULE(VEHICULE* pVe, int vehicle_id, int purpose, VICTIME* tete_vic) {
     if(pVe==NULL) return creerVEHICULE(vehicle_id, purpose, tete_vic);
     VEHICULE* pCourant = pVe;
 
@@ -59,8 +61,27 @@ CRASH InsertVEHICULE(VEHICULE* pVe, int vehicle_id, int purpose, VICTIME* tete_v
 
     return pVe;
 }
-CRASH InsertCRASH() {
 
+CRASH* InsertCRASH(CRASH* pC, int cle, VEHICULE* tete_vec, int* h) {
+	if(pC==NULL) {
+		*h = 1;
+		return creerCRASH(cle, tete_vec);
+	}
+
+	if(e < pC->n) {
+		return pC->fg = insererAVL(pA->fg,cle,tete_vec,h);
+		*h = -(*h);
+	}
+	else return pC->fd = insererAVL(pA->fd,cle,tete_vec,h);
+
+	if(h!=0) {
+		pC->equilibre = pC->equilibre + *h;
+		pC = equilibrerAVL(pC);
+		if(pC->equilibre==0)*h = 0;
+		else *h = 1;
+	}
+
+	return pC;
 }
 
 void remplir(Year tab[] , FILE* f){
