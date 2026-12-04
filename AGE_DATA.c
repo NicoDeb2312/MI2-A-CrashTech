@@ -23,8 +23,7 @@ ChaineAge* creation(int age) {
     return newAge;
 }
 
-ChaineAge* insertion(ChaineAge* chainonage,
-                    int age, int user_type, int gender) {
+ChaineAge* insertion(ChaineAge* chainonage,int age, int user_type, int gender) {
 
     ChaineAge* debut = chainonage;
 
@@ -96,7 +95,7 @@ ChaineAge* insertion(ChaineAge* chainonage,
     return debut;
 }
 
-int statistiques(ChaineAge* chainonage,int age,int type,int gender){
+ChaineAge statistiques(ChaineAge* chainonage,int age,int type,int gender){
 float stats;
 float totalhomme = 0;
 float totalfemme = 0;
@@ -177,16 +176,20 @@ return debut;
 }
 
 AGE_DATA(char* name){
+    ChaineAge* chainonage = NULL;
     int num = 0;
-    int,age,user_type,gender;
+    int,age,user_type,gender,birth;
     while(fgets(ligne, 85, f) != NULL){
         num++;
         if(num !=1){
-            if(sscanf(ligne, "%d;%d;%d;%d;%d;%d;%d;%d;%d", &year, &id, &severity)!=3){
+            if(sscanf(ligne, "%*d;%*d;%*d;%*d;%d;%*d;%d;%d;%*d", &user_type, &gender, &birth)!=3){
                 printf("Ligne %d non valide!\n", num);
             }
-            
+            age = 2024 - birth;
+            chainonage = insertion(chainonage,age,user_type,gender);
+        }
     }
+    chainonage = statistiques(chainonage,age,user_type,gender);
     return 0;
 }
 
