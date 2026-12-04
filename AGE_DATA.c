@@ -102,7 +102,6 @@ float stats;
 float totalhomme = 0;
 float totalfemme = 0;
 float tot = 0;
-ChaineAge* debut = chainonage;
 ChaineAge* temp = chainonage;
     while(temp != NULL){
         totalhomme += temp->donnees.infos[3];
@@ -179,8 +178,54 @@ ChaineAge* temp = chainonage;
 }
 
 void interstatistiques(ChaineAge* chainonage,int debutAge,int finAge,int user_type,int gender){
+int difference = finAge - DebutAge;
+float totalhomme = 0;
+float totalfemme = 0;
+float tot = 0;
+float stats;
 
-    
+float totinth = 0;
+float totintf = 0;
+float intconducth = 0;
+float intconductf = 0;
+float intpassagerh = 0;
+float intpasssagerf = 0;
+float intpietonsh = 0;
+float intpietonsf = 0;
+
+ChaineAge* temps1 = chainonage;
+ChaineAge* temps2 = chainonage;
+
+while(temp1 != NULL){
+        totalhomme += temp->donnees.infos[3];
+        totalfemme += temp->donnees.infos[4];
+        temp = temp->suivant;
+    }
+    tot = totalhomme + totalfemme;
+
+
+    for(int i = 0 ; i< debutAge ; i++){
+    temps2 = temps -> suivant;
+}
+
+
+for(int i = 0; i < difference ; i++){
+    totinth +=  chainonage -> donnees.infos[3];
+    totintf +=  chainonage -> donnees.infos[4];
+    intconducth += chainonage -> donnees.infos[9];
+    intconductf += chainonage -> donnees.infos[10];
+    intpassagerh += chainonage -> donnees.infos[7];
+    intpassagerf += chainonage -> donnees.infos[8];
+    intpietonsh += chainonage -> donnees.infos[5];
+    intpietonsf += chainonage -> donnees.infos[6];
+}
+
+    if(gender == 1){//tous les hommes dans l'intervalle
+            if( user_type == 0){//nbr conducteur dans l'intervalle d'age
+        
+            }
+
+    }
 }
 
 
@@ -309,7 +354,9 @@ else if( choix == 2){
 //fonction plusieurs age
 //regardez le "autre"
 //regarder stats
-
+//liberez memoire
+//une seule langue
+//separer en plusieurs fichiers
 
 
 
