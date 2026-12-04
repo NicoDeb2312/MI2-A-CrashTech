@@ -24,14 +24,14 @@ int main(int argc, char *argv[]) {
         printf("Lancement du programme : %s\n", argv[1]);
         YEAR_DATA(filename);
     }
-    /*else if(strcmp(argv[1], "AGE_DATA") == 0){
+    else if(strcmp(argv[1], "AGE_DATA") == 0){
         printf("Lancement du programme : %s\n", argv[1]);
         AGE_DATA(filename);
     }
     else if(strcmp(argv[1], "CRASH_DATA") == 0){
         printf("Lancement du programme : %s\n", argv[1]);
         CRASH_DATA(filename);
-    }*/
+    }
     else{
         printf("Erreur : Commande inconnue !\n");
         free(filename);
