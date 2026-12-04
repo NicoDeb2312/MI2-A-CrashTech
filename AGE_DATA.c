@@ -50,20 +50,22 @@ ChaineAge* insertion(ChaineAge* chainonage,int age, int user_type, int gender) {
         }
     }
 
+//indice du tableau: PIETONS 0 PASSAGERS 1 CONDUCTEURS 2 HOMMES 3 FEMMES 4
+//PIETONS_HOMMES 5 PIETONS_FEMMES 6 PASSAGERS_HOMMES 7 PASSAGERS_FEMMES 8 CONDUCTEURS_HOMMES 9 CONDUCTEURS_FEMMES 10
+    
+// On met les informations dans le tableau
+    if (user_type == 1) {//conducteur
 
-    // On met les informations dans le tableau
-    if (user_type == 1) {
-
-        chainonage->donnees.infos[1]++;
+        chainonage->donnees.infos[2]++;
 
         if (gender == 1)
-            chainonage->donnees.infos[8]++;
+            chainonage->donnees.infos[9]++;
 
         else if (gender == 2)
-            chainonage->donnees.infos[9]++;
+            chainonage->donnees.infos[10]++;
     }
 
-    else if (user_type == 2) {
+    else if (user_type == 2) {//passagers
 
         chainonage->donnees.infos[1]++;
 
@@ -74,9 +76,9 @@ ChaineAge* insertion(ChaineAge* chainonage,int age, int user_type, int gender) {
             chainonage->donnees.infos[8]++;
     }
 
-    else if (user_type == 3) {
+    else if (user_type == 3) {//pietons
 
-        chainonage->donnees.infos[1]++;
+        chainonage->donnees.infos[0]++;
 
         if (gender == 1)
             chainonage->donnees.infos[5]++;
@@ -116,41 +118,43 @@ ChaineAge* temp = chainonage;
                 return 0;
         }
     }
+    //indice du tableau: PIETONS 0 PASSAGERS 1 CONDUCTEURS 2 HOMMES 3 FEMMES 4
+//PIETONS_HOMMES 5 PIETONS_FEMMES 6 PASSAGERS_HOMMES 7 PASSAGERS_FEMMES 8 CONDUCTEURS_HOMMES 9 CONDUCTEURS_FEMMES 10
             if(gender == 1){    //hommes
-                if(type == 0){
+                if(type == 0){ //aucun filtre hommes
                         stats = chainonage -> donnees.infos[3] / totalhomme;
                         printf("Les hommes représentent %f%% des accidents pour l'age %d\n", stats*100, age);
                 }
-                if(type == 1){
-                        stats = chainonage -> donnees.infos[5] / chainonage -> donnees.infos[3];
-                        printf("Les hommes piétons représentent %f%% des accidents pour l'age %d\n", stats*100, age);
+                if(type == 1){//conducteur                                                      ,ptertre changer en le nbr total d homme
+                        stats = chainonage -> donnees.infos[9] / chainonage -> donnees.infos[3];//total homme de l age en question
+                        printf("Les hommes conducteurs représentent %f%% des accidents pour l'age %d\n", stats*100, age);
                 }
 
-            if(type == 2){
+            if(type == 2){//passagers
                         stats = chainonage -> donnees.infos[7] / chainonage -> donnees.infos[3];
                         printf("Les hommes passagers représentent %f%% des accidents pour l'age %d\n", stats*100, age);
                 }
-            if(type == 3){
-                    stats = chainonage -> donnees.infos[9] / chainonage -> donnees.infos[3];
-                        printf("Les hommes passagers représentent %f%% des accidents pour l'age %d\n", stats*100, age);
+            if(type == 3){//pietons
+                    stats = chainonage -> donnees.infos[5] / chainonage -> donnees.infos[3];
+                        printf("Les hommes piétons représentent %f%% des accidents pour l'age %d\n", stats*100, age);
 
         }  
             if(gender == 2){ //femmes
-                if(type == 0){
+                if(type == 0){ //aucun filtre femmes
                         stats = chainonage -> donnees.infos[4] / totalfemme;
                         printf("Les femmes représentent %f%% des accidents pour l'age %d\n", stats*100, age);
                 }
-                if(type == 1){
-                        stats = chainonage -> donnees.infos[6] / chainonage -> donnees.infos[4];
-                        printf("Les femmes piétons représentent %f%% des accidents pour l'age %d\n", stats*100, age);
+                if(type == 1){//conducteur
+                        stats = chainonage -> donnees.infos[10] / chainonage -> donnees.infos[4];
+                        printf("Les femmes conducteurs représentent %f%% des accidents pour l'age %d\n", stats*100, age);
                 }
-            if(type == 2){
+            if(type == 2){//passagers
                         stats = chainonage -> donnees.infos[8] / chainonage -> donnees.infos[4];
                         printf("Les femmes passagers représentent %f%% des accidents pour l'age %d\n", stats*100, age);
                 }
-            if(type == 3){
-                    stats = chainonage -> donnees.infos[10] / chainonage -> donnees.infos[4];
-                        printf("Les femmes passagers représentent %f%% des accidents pour l'age %d\n", stats*100, age);
+            if(type == 3){//pietons
+                    stats = chainonage -> donnees.infos[6] / chainonage -> donnees.infos[4];
+                        printf("Les femmes piétons représentent %f%% des accidents pour l'age %d\n", stats*100, age);
         }
 
 
@@ -159,23 +163,25 @@ ChaineAge* temp = chainonage;
                         stats = (chainonage -> donnees.infos[3] + chainonage -> donnees.infos[4]) / tot;
                         printf("Les hommes et femmes représentent %f%% des accidents pour l'age %d\n", stats*100, age);
                 }
-                if(type == 1){
-                        stats = (chainonage -> donnees.infos[5] + chainonage -> donnees.infos[6]) / (chainonage -> donnees.infos[3] + chainonage -> donnees.infos[4]);
-                        printf("Les piétons représentent %f%% des accidents pour l'age %d\n", stats*100, age);
+                if(type == 1){//conducteurs
+                        stats = (chainonage -> donnees.infos[9] + chainonage -> donnees.infos[10]) / (chainonage -> donnees.infos[3] + chainonage -> donnees.infos[4]);
+                        printf("Les conducteurs représentent %f%% des accidents pour l'age %d\n", stats*100, age);
         }
-            if(type == 2){
+            if(type == 2)//{passagers
                         stats = (chainonage -> donnees.infos[7] + chainonage -> donnees.infos[8]) / (chainonage -> donnees.infos[3] + chainonage -> donnees.infos[4]);
                         printf("Les passagers représentent %f%% des accidents pour l'age %d\n", stats*100, age);
                 }
-            if(type == 3){
-                    stats = (chainonage -> donnees.infos[9] + chainonage -> donnees.infos[10]) / (chainonage -> donnees.infos[3] + chainonage -> donnees.infos[4]);
-                        printf("Les conducteurs représentent %f%% des accidents pour l'age %d\n", stats*100, age);
+            if(type == 3){//pietons
+                    stats = (chainonage -> donnees.infos[5] + chainonage -> donnees.infos[6]) / (chainonage -> donnees.infos[3] + chainonage -> donnees.infos[4]);
+                        printf("Les piétons représentent %f%% des accidents pour l'age %d\n", stats*100, age);
         }
 
 return debut;
 }
 
 AGE_DATA(char* name){
+    int verif = 0;
+    int choix;
     ChaineAge* chainonage = NULL;
     int num = 0;
     int,age,user_type,gender,birth;
@@ -189,11 +195,90 @@ AGE_DATA(char* name){
             chainonage = insertion(chainonage,age,user_type,gender);
         }
     }
-    chainonage = statistiques(chainonage,age,user_type,gender);
-    return 0;
+    printf("Veuillez saisir les paramètres voulu : \n");
+
+
+    printf("Voulez vous les statistiques pour un age précis ou pour un intervalle d'age ( exemple : [5 à 20 ans] )\n");
+do{
+    printf("age precis : tapez 1\n");
+    printf("intervalle d'age : tapez 2\n");
+
+    verif = scanf("%d",&choix);
+
+    if(verif != 1){
+        while(getchar() != '\n');
+    }
+
+}while()
+    
+
+if( choix == 1){
+
+}
+if(choix == 2){
+
+}
+
 }
 
 
+
+
+
+
+
+    do {
+    printf("Voulez-vous les statistiques pour les hommes : tapez 1, les femmes : tapez 2 ou les deux : tapez 3\n");
+
+    verif = scanf("%d", &gender);
+
+    if (verif != 1) {
+        while (getchar() != '\n');//consomme les caractères jusqu'à la fin de la ligne.
+    }
+
+} while (verif != 1 || gender < 1 || gender > 3);
+
+
+    printf("Voulez vous un filtre particulier ? \n");
+do{
+            printf("Aucun filtre voulu : tapez 0,\n");
+        if(gender == 1){
+                printf("Uniquement conducteur homme : tapez 1\n");
+                printf("Uniquement passager homme : tapez 2\n");
+                printf("Uniquement pietons homme : tapez 3\n");
+    }
+        if(gender == 2){
+                printf("Uniquement conducteur femme : tapez 1\n");
+                printf("Uniquement passager femme : tapez 2\n");
+                printf("Uniquement pietons femme : tapez 3\n");
+    }
+        if(gender == 3){
+                printf("conducteurs hommes et femmes : tapez 1\n");
+                printf("passagers hommes et femmes : tapez 2\n");
+                printf("pietons hommes et femmes : tapez 3");
+    }
+    verif = scanf("%d",&user_type);
+    
+    if(verif != 1){
+        while(getchar() != '\n');
+    }
+
+}while(verif != 1 || user_type < 0 || user_type > 3);
+
+if(choix == 1){
+    
+    chainonage = statistiques(chainonage,age,user_type,gender);
+
+}
+else if( choix == 2){
+    chainonage = 2estats(Chainonage,debutAge,finAge,user_type,gender);
+}
+    return 0;
+}
+
+//fonction plusieurs age
+//regardez le "autre"
+//regarder stats
 
 
 
