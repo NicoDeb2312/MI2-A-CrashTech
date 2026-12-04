@@ -4,20 +4,20 @@ typedef struct{
     int severity[4]; 
 }Year;
 
-typedef struct Victime{
+typedef struct VICTIME{
     int type;
     int genre;
     int age;
     int gravite;
     struct Victime* suivant;
-}Victime;
+}VICTIME;
 
-typedef struct Vehicle{
+typedef struct VEHICULE{
     int vehicle_id;
     int purpose;
     Victime tete_vic;
     struct Vehicle* suivant;
-}Vehicle;
+}VEHICULE;
 
 typedef struct CRASH{
     int cle;
