@@ -39,7 +39,7 @@ void CRASH_DATA(char* name){
         printf("Erreur : fichier introuvable\n");
         return;
     }
-    CRASH C = NULL;
+    CRASH* C = NULL;
 }
 
 VICTIME* InsertVICTIME(VICTIME* pVi, int type, int genre, int age, int gravite) {
