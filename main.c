@@ -5,14 +5,13 @@
 int main(int argc, char *argv[]) {
    
     if(argc != 3){
-        printf("erreur : nombre incorrect d'arguments\n");
+        printf("Erreur : nombre incorrect d'arguments !\n");
         exit(1);
     }
-    printf("Bienvenue dans le programme !\n");
-    //Déplacer après conditions
-    printf("Lancement du programme : %s\n", argv[1]);
+    printf("Bienvenue dans le programme CRASHTECH !\n");
 
     if(strcmp(argv[1], "YEAR_DATA") == 0){
+        printf("Lancement du programme : %s\n", argv[1]);
         char* fileName = malloc(sizeof(char)*(strlen(argv[2])+strlen(PATH)+1));
         if(fileName==NULL){
             printf("Erreur d'allocation ...\n");
@@ -24,13 +23,15 @@ int main(int argc, char *argv[]) {
         free(fileName);
     }
     /*else if(strcmp(argv[1], "AGE_DATA") == 0){
+        printf("Lancement du programme : %s\n", argv[1]);
         AGE_DATA(argv[2]);
     }
     else if(strcmp(argv[1], "CRASH_DATA") == 0){
+        printf("Lancement du programme : %s\n", argv[1]);
         CRASH_DATA(argv[2]);
     }*/
     else{
-        printf("erreur : commande inconnue\n");
+        printf("Erreur : commande inconnue\n");
         return 0;
     }
     printf("Fin du programme : %s\n", argv[1]);
