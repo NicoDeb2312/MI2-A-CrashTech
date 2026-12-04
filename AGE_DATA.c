@@ -97,7 +97,7 @@ ChaineAge* insertion(ChaineAge* chainonage,int age, int user_type, int gender) {
     return debut;
 }
 
-ChaineAge statistiques(ChaineAge* chainonage,int age,int type,int gender){
+void statistiques(ChaineAge* chainonage,int age,int type,int gender){
 float stats;
 float totalhomme = 0;
 float totalfemme = 0;
@@ -115,7 +115,7 @@ ChaineAge* temp = chainonage;
         chainonage = chainonage->suivant;
             if(chainonage == NULL){
                 printf("Erreur : age non trouvé\n");
-                return 0;
+                return;
         }
     }
     //indice du tableau: PIETONS 0 PASSAGERS 1 CONDUCTEURS 2 HOMMES 3 FEMMES 4
@@ -176,11 +176,18 @@ ChaineAge* temp = chainonage;
                         printf("Les piétons représentent %f%% des accidents pour l'age %d\n", stats*100, age);
         }
 
-return debut;
 }
 
-AGE_DATA(char* name){
+void interstatistiques(ChaineAge* chainonage,int debutAge,int finAge,int user_type,int gender){
+
+    
+}
+
+
+void AGE_DATA(char* name){
     int verif = 0;
+    int verif2 = 0;
+    int finAge,debutAge;
     int choix;
     ChaineAge* chainonage = NULL;
     int num = 0;
@@ -195,6 +202,7 @@ AGE_DATA(char* name){
             chainonage = insertion(chainonage,age,user_type,gender);
         }
     }
+   
     printf("Veuillez saisir les paramètres voulu : \n");
 
 
@@ -209,22 +217,44 @@ do{
         while(getchar() != '\n');
     }
 
-}while()
+}while(verif != 1 || choix < 1 || choix > 2);
     
 
 if( choix == 1){
+        do{
+            printf("Saisir l'age voulu : \n");
+            verif = scanf("%d",&age);
 
+            if(verif != 1){
+                while (getchar() != '\n');
+            }
+        }while(verif != 1 );
 }
+
+
 if(choix == 2){
+    do{
+        printf("Saisir l'intervalle voulu : \n");
+        printf("Debut de l'intervalle :\n ");
+                verif = scanf("%d",&debutAge);
+        
+        if(verif != 1){
+                    while (getchar() != '\n');
+                    verif2 = 0; //si le premier ne marche pas recommence direct la boucle (evite les problemes avec le 2e scanf)
+        }
+        else{
+                printf("fin intervalle : \n");
+                verif2 = scanf("%d",&finAge);
 
+
+            if(verif2 != 1){
+                    while (getchar() != '\n');
+            }
+        }
+    }while(verif != 1 || verif2 != 1 || debutAge < 0 || finAge < debutAge);
+
+    printf("L'intervalle choisi est alors : %d années à %d annnées",debutAge,finAge);
 }
-
-}
-
-
-
-
-
 
 
     do {
@@ -271,7 +301,7 @@ if(choix == 1){
 
 }
 else if( choix == 2){
-    chainonage = 2estats(Chainonage,debutAge,finAge,user_type,gender);
+    chainonage = interstatistiques(Chainonage,debutAge,finAge,user_type,gender);
 }
     return 0;
 }
