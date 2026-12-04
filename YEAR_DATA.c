@@ -1,55 +1,57 @@
-#include "libraries.hi"
+#include "libraries.h"
 
-void remplir(Year tab[],File* f){
-int annee;
-int c;
-char supp[4];
-char idea[8];
-int j = 0;
-int max;
-    while(c =(fgetc(f) != ';')){
-     supp[j] = c;
-     j++;
-}
-annee = atoi(supp);
-j = 0;
-
-    while(c =(fgetc(f) != ';')){
-        idea[j] = c;
-        j++;
+void remplir(Year tab[] , FILE* f){
+    if(f == NULL){
+        printf("Erreur : fichier introuvable\n");
+        return;
     }
-    if(atoi(idea) > Year[annee - 2005].nb_crash){
-        Year[annee - 2005].nb_crash = atoi(idea);
-    }
-
-    for(int i = 0; i<4;i++){
-
-    }
-
-    for(int i = 0; i < 3; i++){
-        while(c =(fgetc(f) != ';')){
+    for(int i = 0; i<20;i++){
+        tab[i].year = FIRST_YEAR + i;
+        tab[i].nb_crash = 0;
+        for(int j = 0; j<4; j++){
+            tab[i].severity[j] = 0;
         }
-
-        tab[i].year = 2005 + i;
-        tab[i].nb_crash = ;
     }
+    int year;
+    int id;
+    int severity;
+    char ligne[85];
+    int num = 0;
+    while(fgets(ligne, 85, f) != NULL){
+        num++;
+        if(num !=1){
+            if(sscanf(ligne, "%d;%d;%*d;%*d;%*d;%d;%*d;%*d;%*d", &year, &id, &severity)!=3){
+                printf("Ligne %d non valide!\n", num);
+            }
+            else if(year < FIRST_YEAR || year > LAST_YEAR){
+                printf("Année %d invalide !\n", year);
+            }
+            else{
+                if(id > tab[year - FIRST_YEAR].nb_crash){
+                    tab[year - FIRST_YEAR].nb_crash = id;
+                }
+
+                if(severity >= 1 && severity <= 4){
+                    tab[year - FIRST_YEAR].severity[severity-1]++;
+                }
+                else{
+                    printf("Severity non valide pour accident id=%d année=%d !\n", id, year);
+                }
+            }
+        }
+    }
+    printf("Le nombre d'accident en %d est %d (%d,%d,%d,%d)\n", tab[0].year, tab[0].nb_crash, tab[0].severity[0], tab[0].severity[1], tab[0].severity[2], tab[0].severity[3]);
+    printf("Le nombre d'accident en %d est %d (%d,%d,%d,%d)\n", tab[5].year, tab[5].nb_crash, tab[5].severity[0], tab[5].severity[1], tab[5].severity[2], tab[5].severity[3]);
 }
 
 void YEAR_DATA(char* name){
-    File* f;
-    char phrase[100];
+    FILE* f;
     f = fopen(name, "r");
-            if(f == NULL){
-                printf("erreur : fichier introuvable\n");
-                return 1;
-            }
-    YEAR tab[20];
-    
-    
-        
-
-
-
-    
+    if(f == NULL){
+        printf("Erreur : fichier introuvable\n");
+        return;
+    }
+    Year tab[20];
+    remplir(tab, f);
 }
 

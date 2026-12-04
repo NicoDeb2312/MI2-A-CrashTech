@@ -1,10 +1,8 @@
-
-
-typedef struct YEAR{
+typedef struct{
     int year;
     int nb_crash;
     int severity[4]; 
-} YEAR;
+}Year;
 
 typedef struct Victime{
     int type;
