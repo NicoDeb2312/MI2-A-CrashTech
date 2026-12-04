@@ -1,4 +1,5 @@
 #include "libraries.h"
+#include "fonctions_AVL.h"
 
 creerVICTIME(int type, int genre, int age, int gravite){
     VICTIME* New = malloc(sizeof(VICTIME));
@@ -40,8 +41,14 @@ void CRASH_DATA(char* name){
     }
     CRASH C = NULL;
 }
-CRASH InsertVICTIME() {
+VICTIME* InsertVICTIME(VICTIME* pV, int type, int genre, int age, int gravite) {
+    if(pV==NULL) return creerVICTIME(type,genre,age,gravite);
+    VICTIME* pCourant = pV;
 
+    while(pCourant->suivant!=NULL) pCourant = pCourant->suivant;
+    pCourant->suivant = creerVICTIME(type,genre,age,gravite);
+
+    return pV;
 }
 CRASH InsertVEHICULE() {
 
