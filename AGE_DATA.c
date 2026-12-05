@@ -52,7 +52,9 @@ ChaineAge* insertion(ChaineAge* chainonage,int age, int user_type, int gender) {
 
 //indice du tableau: PIETONS 0 PASSAGERS 1 CONDUCTEURS 2 HOMMES 3 FEMMES 4
 //PIETONS_HOMMES 5 PIETONS_FEMMES 6 PASSAGERS_HOMMES 7 PASSAGERS_FEMMES 8 CONDUCTEURS_HOMMES 9 CONDUCTEURS_FEMMES 10
-    
+
+ if (gender == 1 || gender == 2) {//exclusion des cas autres  (ni homme ni femme)
+
 // On met les informations dans le tableau
     if (user_type == 1) {//conducteur
 
@@ -93,7 +95,7 @@ ChaineAge* insertion(ChaineAge* chainonage,int age, int user_type, int gender) {
     else if (gender == 2)
         chainonage->donnees.infos[4]++;
 
-
+    }
     return debut;
 }
 
@@ -158,6 +160,11 @@ void statistiques(ChaineAge* chainonage,int age,int type,int gender){
         else if(gender == 3)
             total = tot;
     }
+
+    if(total == 0){
+    printf("Aucun individu dans la population sélectionnée.\n");
+    return;
+}
 
     while(chainonage->age != age){
         chainonage = chainonage->suivant;
@@ -244,133 +251,230 @@ void statistiques(ChaineAge* chainonage,int age,int type,int gender){
 
 
 
-
-
 void interstatistiques(ChaineAge* chainonage,int debutAge,int finAge,int user_type,int gender){
-int difference = finAge - DebutAge;
-float totalhomme = 0;
-float totalfemme = 0;
-float tot = 0;
-float stats;
 
-float totinth = 0;
-float totintf = 0;
-float intconducth = 0;
-float intconductf = 0;
-float intpassagerh = 0;
-float intpasssagerf = 0;
-float intpietonsh = 0;
-float intpietonsf = 0;
-
-ChaineAge* temps1 = chainonage;
-ChaineAge* temps2 = chainonage;
-
-while(temp1 != NULL){
-        totalhomme += temp->donnees.infos[3];
-        totalfemme += temp->donnees.infos[4];
-        temp = temp->suivant;
+    if(chainonage == NULL){
+        printf("Erreur : liste vide\n");
+        return;
     }
+
+    int difference = finAge - debutAge + 1;
+    float totalhomme = 0;
+    float totalfemme = 0;
+    float tot = 0;
+    float stats;
+    float denominateur = 0;
+
+    float totinth = 0;
+    float totintf = 0;
+    float intconducth = 0;
+    float intconductf = 0;
+    float intpassagerh = 0;
+    float intpasssagerf = 0;
+    float intpietonsh = 0;
+    float intpietonsf = 0;
+
+    float totalconducth = 0;
+    float totalconductf = 0;
+    float totalpassagerh = 0;
+    float totalpassagerf = 0;
+    float totalpietonsh = 0;
+    float totalpietonsf = 0;
+
+    ChaineAge* temps1 = chainonage;
+    ChaineAge* temps2 = chainonage;
+
+    while(temps1 != NULL){
+        totalhomme += temps1->donnees.infos[3];
+        totalfemme += temps1->donnees.infos[4];
+
+        totalconducth += temps1->donnees.infos[9];
+        totalconductf += temps1->donnees.infos[10];
+        totalpassagerh += temps1->donnees.infos[7];
+        totalpassagerf += temps1->donnees.infos[8];
+        totalpietonsh += temps1->donnees.infos[5];
+        totalpietonsf += temps1->donnees.infos[6];
+
+        temps1 = temps1->suivant;
+    }
+
     tot = totalhomme + totalfemme;
 
+    // Recherche du début de l'intervalle
+while(temps2 != NULL){
 
-    for(int i = 0 ; i< debutAge ; i++){
-    temps2 = temps -> suivant;
+    if(temps2 != NULL && temps2->age <= finAge){
+
+        totinth += temps2->donnees.infos[3];
+        totintf += temps2->donnees.infos[4];
+        intconducth += temps2->donnees.infos[9];
+        intconductf += temps2->donnees.infos[10];
+        intpassagerh += temps2->donnees.infos[7];
+        intpasssagerf += temps2->donnees.infos[8];
+        intpietonsh += temps2->donnees.infos[5];
+        intpietonsf += temps2->donnees.infos[6];
+
+        temps2 = temps2->suivant;
+    }
+}
+    // Calcul du dénominateur
+    if(gender == 1){
+    if(user_type == 0){
+        denominateur = totalhomme;
+    }
+    if(user_type == 1){
+        denominateur = totalconducth;
+    }
+    if(user_type == 2){
+        denominateur = totalpassagerh;
+    }
+    if(user_type == 3){
+        denominateur = totalpietonsh;
+    }
+}
+
+if(gender == 2){
+    if(user_type == 0){
+        denominateur = totalfemme;
+    }
+    if(user_type == 1){
+        denominateur = totalconductf;
+    }
+    if(user_type == 2){
+        denominateur = totalpassagerf;
+    }
+    if(user_type == 3){
+        denominateur = totalpietonsf;
+    }
+}
+
+if(gender == 3){
+    if(user_type == 0){
+        denominateur = tot;
+    }
+    if(user_type == 1){
+        denominateur = totalconducth + totalconductf;
+    }
+    if(user_type == 2){
+        denominateur = totalpassagerh + totalpassagerf;
+    }
+    if(user_type == 3){
+        denominateur = totalpietonsh + totalpietonsf;
+    }
+}
+
+    if(denominateur == 0){
+        printf("Aucun individu dans la population sélectionnée.\n");
+        return;
+    }
+
+    if(gender == 1){//tous les hommes dans l'intervalle
+        if(user_type == 0){
+            stats = totinth / denominateur;
+            printf("Les hommes entre %d et %d ans représentent %f des accidents.\n",debutAge,finAge,stats * 100);
+        }
+        else if(user_type == 1){
+            stats = intconducth / denominateur;
+            printf("Les conducteurs hommes entre %d et %d ans représentent %f des accidents.\n",debutAge,finAge,stats * 100);
+        }
+        else if(user_type == 2){
+            stats = intpassagerh / denominateur;
+            printf("Les passagers hommes entre %d et %d ans représentent %f des accidents.\n",debutAge,finAge,stats * 100);
+        }
+        else if(user_type == 3){
+            stats = intpietonsh / denominateur;
+            printf("Les piétons hommes entre %d et %d ans représentent %f des accidents.\n",debutAge,finAge,stats * 100);
+        }
+    }
+
+    else if(gender == 2){//toutes les femmes dans l'intervalle
+        if(user_type == 0){
+            stats = totintf / denominateur;
+            printf("Les femmes entre %d et %d ans représentent %f des accidents.\n",debutAge,finAge,stats * 100);
+        }
+        else if(user_type == 1){
+            stats = intconductf / denominateur;
+            printf("Les conductrices entre %d et %d ans représentent %f des accidents.\n",debutAge,finAge,stats * 100);
+        }
+        else if(user_type == 2){
+            stats = intpasssagerf / denominateur;
+            printf("Les passagères entre %d et %d ans représentent %f des accidents.\n",debutAge,finAge,stats * 100);
+        }
+        else if(user_type == 3){
+            stats = intpietonsf / denominateur;
+            printf("Les piétonnes entre %d et %d ans représentent %f des accidents.\n",debutAge,finAge,stats * 100);
+        }
+    }
+
+    else if(gender == 3){
+        if(user_type == 0){
+            stats = (totintf + totinth) / denominateur;
+            printf("Les hommes et femmes entre %d et %d ans représentent %f des accidents.\n",debutAge,finAge,stats * 100);
+        }
+        else if(user_type == 1){
+            stats = (intconductf + intconducth) / denominateur;
+            printf("Les conducteurs hommes et femmes entre %d et %d ans représentent %f des accidents.\n",debutAge,finAge,stats * 100);
+        }
+        else if(user_type == 2){
+            stats = (intpasssagerf + intpassagerh) / denominateur;
+            printf("Les passagers hommes et femmes entre %d et %d ans représentent %f des accidents.\n",debutAge,finAge,stats * 100);
+        }
+        else if(user_type == 3){
+            stats = (intpietonsf + intpietonsh) / denominateur;
+            printf("Les piétons hommes et femmes entre %d et %d ans représentent %f des accidents.\n",debutAge,finAge,stats * 100);
+        }
+    }
 }
 
 
-for(int i = 0; i < difference ; i++){
-    totinth +=  chainonage -> donnees.infos[3];
-    totintf +=  chainonage -> donnees.infos[4];
-    intconducth += chainonage -> donnees.infos[9];
-    intconductf += chainonage -> donnees.infos[10];
-    intpassagerh += chainonage -> donnees.infos[7];
-    intpassagerf += chainonage -> donnees.infos[8];
-    intpietonsh += chainonage -> donnees.infos[5];
-    intpietonsf += chainonage -> donnees.infos[6];
-    temps2 = temps2 -> suivant;
+void liberation(ChaineAge* chainonage){
+
+    ChaineAge* temp;
+
+    while(chainonage != NULL){
+        temp = chainonage;
+        chainonage = chainonage->suivant;
+        free(temp);
+    }
 }
 
-    if( gender == 1){//tous les hommes dans l'intervalle
-                if( user_type == 0){//stats homme dans intervalle représente combien d'accident sur la totalité des accidents
-                        stats = totinth / tot;
-                        printf("Les hommes entre %d et %d ans représentent %f des accidents.\n",debutAge,finAge,stats * 100);
-        }
-            else if( user_type == 1){//nbr conducteur hommes dans l'intervalle d'age
-                    stats = intconducth / tot;
-                    printf("Les conducteur hommes entre %d et %d ans représentent %f des accidents.\n",debutAge,finAge,stats * 100);
-        }
-            else if( user_type == 2){
-                    stats = intpassagerh / tot;
-                    printf("Les passagers hommes entre %d et %d ans représentent %f des accidents.\n",debutAge,finAgestats * 100,);
-        }
-            else if( user_type == 3){
-                    stats = intpietonsh / tot;
-                    printf("Les piétons hommes entre %d et %d ans représentent %f des accidents.\n",debutAge,finAgestats * 100);
-        }  
-
-    
-    }
-    else if( gender == 2){//toutes les femmes dans l'intervalle
-                if( user_type == 0){//stats femme dans intervalle représente combien d'accident sur la totalité des accidents
-                        stats = totintf / tot;
-                        printf("Les femmes entre %d et %d ans représentent %f des accidents.\n",debutAge,finAge,stats * 100);
-        }
-            else if( user_type == 1){//nbr conducteur hommes dans l'intervalle d'age
-                    stats = intconductf / tot;
-                    printf("Les conducteur femmes entre %d et %d ans représentent %f des accidents.\n",debutAge,finAge,stats * 100);
-        }
-            else if( user_type == 2){
-                    stats = intpassagerf / tot;
-                    printf("Les passagers femmes entre %d et %d ans représentent %f des accidents.\n",debutAge,finAge,stats * 100);
-        }
-            else if( user_type == 3){
-                    stats = intpietonsf / tot;
-                    printf("Les piétons femmes entre %d et %d ans représentent %f des accidents.\n",debutAge,finAge,stats * 100);
-        }  
-    }
-    else if( gender == 3){
-                if( user_type == 0){//stats femme et hommes dans intervalle représente combien d'accident sur la totalité des accidents
-                        stats = totintf + totinth / tot;
-                        printf("Les hommes et femmes entre %d et %d ans représentent %f des accidents.\n",debutAge,finAge,stats * 100);
-        }
-            else if( user_type == 1){//nbr conducteur hommes et femmes dans l'intervalle d'age
-                    stats = intconductf + intconducth / tot;
-                    printf("Les conducteur hommes et femmes entre %d et %d ans représentent %f des accidents.\n",debutAge,finAge,stats * 100);
-        }
-            else if( user_type == 2){
-                    stats = intpassagerf + intpassagerh / tot;
-                    printf("Les passagers hommes et femmes entre %d et %d ans représentent %f des accidents.\n",debutAge,finAge,stats * 100);
-        }
-            else if( user_type == 3){
-                    stats = intpietonsf + intpietonh / tot;
-                    printf("Les piétons hommes et femmes entre %d et %d ans représentent %f des accidents.\n",debutAge,finAge,stats * 100);
-        }  
-    }
 
 
-
-}
 
 
 void AGE_DATA(char* name){
+    FILE* f;
+    char ligne[85];
+
+    f = fopen(name, "r");
+
+    if(f == NULL){
+        printf("Erreur : fichier introuvable\n");
+        return;
+    }
+    
     int verif = 0;
     int verif2 = 0;
     int finAge,debutAge;
     int choix;
     ChaineAge* chainonage = NULL;
     int num = 0;
-    int,age,user_type,gender,birth;
-    while(fgets(ligne, 85, f) != NULL){
-        num++;
-        if(num !=1){
-            if(sscanf(ligne, "%*d;%*d;%*d;%*d;%d;%*d;%d;%d;%*d", &user_type, &gender, &birth)!=3){
-                printf("Ligne %d non valide!\n", num);
+    int age,user_type,gender,birth;
+
+        while(fgets(ligne, 85, f) != NULL){
+            num++;
+                    if(num !=1){
+                            if(sscanf(ligne, "%*d;%*d;%*d;%*d;%d;%*d;%d;%d;%*d", &user_type, &gender, &birth)!=3){
+                            printf("Ligne %d non valide!\n", num);
             }
-            age = 2024 - birth;
-            chainonage = insertion(chainonage,age,user_type,gender);
+                    else{
+                            age = 2024 - birth;
+                            chainonage = insertion(chainonage,age,user_type,gender);
         }
     }
-   
+}
+fclose(f); 
+
     printf("Veuillez saisir les paramètres voulu : \n");
 
 
@@ -465,19 +569,21 @@ do{
 
 if(choix == 1){
     
-    chainonage = statistiques(chainonage,age,user_type,gender);
+     statistiques(chainonage,age,user_type,gender);
 
 }
 else if( choix == 2){
-    chainonage = interstatistiques(Chainonage,debutAge,finAge,user_type,gender);
+     interstatistiques(chainonage,debutAge,finAge,user_type,gender);
 }
-    return 0;
+ freeAgeList(chainonage);
+
+ return;   
 }
 
-//fonction plusieurs age
-//regardez le "autre"
-//regarder stats
-//liberez memoire
+//fonction plusieurs age: good
+//regardez le "autre": good
+//regarder stats: good
+//liberez memoire:good
 //une seule langue
 //separer en plusieurs fichiers
 
