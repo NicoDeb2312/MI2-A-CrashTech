@@ -23,7 +23,7 @@ int printTitle() {
 	int c = EOF+1;
 	file = fopen(TITLE, "r");
 	if (file == NULL) {
-		printf("Erreur : impossible d'ouvrir le fichier %s\n", "title.txt");
+		printf("Erreur : impossible d'ouvrir le fichier %s\n", TITLE);
 		return 1;
 	}
 	while ((c = fgetc(file)) != EOF) {
@@ -33,6 +33,38 @@ int printTitle() {
 		#endif
 	};
 	fclose(file);
+    printf("\n");
+	return 0;
+}
+
+int printMenu() {
+	FILE* file = NULL;
+	int c = EOF+1;
+	file = fopen(MENU, "r");
+	if (file == NULL) {
+		printf("Erreur : Impossible d'ouvrir le fichier %s\n", MENU);
+		return 1;
+	}
+    char ligne[80];
+    int num = 0;
+	while(fgets(ligne, sizeof(ligne), file) != NULL){
+        num++;
+        switch(num){
+        case 5:
+            printf(ligne, FIRST_YEAR, LAST_YEAR);
+            break;
+        case 6:
+            printf(RED BOLD "%s" RESET, ligne);
+            break;
+        default:
+            printf("%s", ligne);
+            break;
+        }
+    }
+	fclose(file);
+    printf("\033[9;27H");
+    scanf("%*d");
+    clearTerminal();
 	return 0;
 }
 
@@ -44,12 +76,14 @@ int main(int argc, char *argv[]) {
     }
 
 	if (printTitle() != 0) {
-		printf("CRASHTECH\n");
+		printf("Bienvenue dans le programme CRASHTECH !\n");
 	}
-    printf("Bienvenue dans le programme CRASHTECH !\n");
+
     char* filename = fileName(argv[2]);
     if(strcmp(argv[1], "YEAR_DATA") == 0){
-        printf("Lancement du programme : %s\n", argv[1]);
+        if(printMenu() != 0){
+            printf("Lancement du programme : %s\n", argv[1]);
+        }
         YEAR_DATA(filename);
     }
     /*

@@ -17,7 +17,7 @@ void remplir(Year tab[] , FILE* f){
     int severity;
     char ligne[85];
     int num = 0;
-    while(fgets(ligne, 85, f) != NULL){
+    while(fgets(ligne, sizeof(ligne), f) != NULL){
         num++;
         if(num !=1){
             if(sscanf(ligne, "%d;%d;%*d;%*d;%*d;%d;%*d;%*d;%*d", &year, &id, &severity)!=3){
