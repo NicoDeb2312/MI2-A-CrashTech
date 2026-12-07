@@ -1,7 +1,7 @@
 #include "libraries.h"
 #include "fonctions_AVL.h"
-
-VICTIME* creerVICTIME(int type, int genre, int age, int gravite){
+                                                                            // 1. Fonctions utilitaires
+VICTIME* creerVICTIME(int type, int genre, int age, int gravite){           // 1.1 Fonctions initialisatrices 
     VICTIME* New = malloc(sizeof(VICTIME));
     if(New = NULL) exit(1);
     New->type = type;
@@ -22,15 +22,15 @@ VEHICLE* creerVEHICULE(int vehicle_id, int purpose, VICTIME* tete_vic){
     return New;
 }
 
-CRASH* creerCRASH(int cle, VEHICULE* tete_vec, int age, int gravite){
+CRASH* creerCRASH(int cle, VEHICULE* tete_vec){
     CRASH* New = malloc(sizeof(CRASH));
     if(New = NULL) exit(3);
     New->cle = cle;
     New->tete_vec = tete_vec;
     New->fg = NULL;
     New->fd = NULL;
-    return New;
-}
+    return New;                                                            
+}                                                                          // 1.1
 
 void CRASH_DATA(char* name){
     FILE* f;
@@ -42,7 +42,7 @@ void CRASH_DATA(char* name){
     CRASH* C = NULL;
 }
 
-VICTIME* InsertVICTIME(VICTIME* pVi, int type, int genre, int age, int gravite) {
+VICTIME* InsertVICTIME(VICTIME* pVi, int type, int genre, int age, int gravite) {         // 1.2 Fonctions pour remplir liste chainée/AVL
     if(pVi==NULL) return creerVICTIME(type,genre,age,gravite);
     VICTIME* pCourant = pVi;
 
@@ -82,8 +82,28 @@ CRASH* InsertCRASH(CRASH* pC, int cle, VEHICULE* tete_vec, int* h) {
 	}
 
 	return pC;
-}
+}                                                                       // 1.2
+// fct qui construit avl remplis des cles
+// fct qui rempli un crash des ses vehicules
+// fct qui rempli ses vehicules de ses victimes 
 
+CRASH* construireCRASH(FILE* f){
+    CRASH* pC = NULL;
+    if(f == NULL){
+        printf("Erreur : fichier introuvable\n");
+        return;
+    }
+    while(fgets(ligne, 85, f) != NULL){
+        num++;
+        if(num !=1){
+            sscanf(ligne, "%d;%d;%*d;%*d;%*d;%*d;%*d;%*d;%*d", &year, &id,);
+        }
+        year *= 100000000;
+        year+= id;
+        pC = InsertCRASH(pC, year, NULL, &h)
+    }
+    return pC;   
+}
 void remplir(Year tab[] , FILE* f){
     if(f == NULL){
         printf("Erreur : fichier introuvable\n");
@@ -104,8 +124,8 @@ void remplir(Year tab[] , FILE* f){
     while(fgets(ligne, 85, f) != NULL){
         num++;
         if(num !=1){
-            if(sscanf(ligne, "%d;%d;%*d;%*d;%*d;%d;%*d;%*d;%*d", &year, &id, &severity)!=3){
-                printf("Ligne %d non valide!\n", num);
+            sscanf(ligne, "%d;%d;%*d;%*d;%*d;%*d;%*d;%*d;%*d", &year, &id,)!=3)
+                
             }
             else if(year < FIRST_YEAR || year > LAST_YEAR){
                 printf("Année %d invalide !\n", year);
