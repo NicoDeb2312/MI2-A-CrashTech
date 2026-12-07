@@ -83,11 +83,39 @@ CRASH* InsertCRASH(CRASH* pC, int cle, VEHICULE* tete_vec, int* h) {
 
 	return pC;
 }                                                                       // 1.2
-// fct qui construit avl remplis des cles
+// fct qui construit avl remplis des cles ::statusdone::
 // fct qui rempli un crash des ses vehicules
 // fct qui rempli ses vehicules de ses victimes 
 
 CRASH* construireCRASH(FILE* f){
+    int cle;
+    int year;
+    int col_id;
+    char ligne[85];
+    CRASH* pC = NULL;
+    if(f == NULL){
+        printf("Erreur : fichier introuvable\n");
+        return;
+    }
+    while(fgets(ligne, 85, f) != NULL){
+        num++;
+        yearb4 = year;
+        if(num !=1){
+            sscanf(ligne, "%d;%d;%*d;%*d;%*d;%*d;%*d;%*d;%*d", &year, &col_id);
+        }
+        year *= 100000000;
+        cle = year + col_id;
+        if(cle != year) pC = InsertCRASH(pC, year, NULL, &h);
+    }
+    return pC;   
+}
+CRASH* remplirCRASH(CRASH* pC, FILE* f){
+    int cle;
+    int year;
+    int col_id;
+    int vec_id;
+    int purpose;
+    char ligne[85];
     CRASH* pC = NULL;
     if(f == NULL){
         printf("Erreur : fichier introuvable\n");
@@ -96,11 +124,11 @@ CRASH* construireCRASH(FILE* f){
     while(fgets(ligne, 85, f) != NULL){
         num++;
         if(num !=1){
-            sscanf(ligne, "%d;%d;%*d;%*d;%*d;%*d;%*d;%*d;%*d", &year, &id,);
+            sscanf(ligne, "%d;%d;%d;%*d;%*d;%*d;%*d;%*d;%d", &year, &col_id, &vec_id, &purpose);
         }
         year *= 100000000;
-        year+= id;
-        pC = InsertCRASH(pC, year, NULL, &h)
+        cle = year + col_id;
+        if(cle == pC->cle) pC->tete_vec = InsertVEHICULE(tete_vec, vec_id, purpose, NULL);
     }
     return pC;   
 }
