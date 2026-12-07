@@ -13,8 +13,8 @@ typedef struct VICTIME{
 }VICTIME;
 
 typedef struct VEHICULE{
-    int vehicle_id;
-    int purpose;
+    int vehicule_id;
+    int ttype;
     VICTIME* tete_vic;
     struct VEHICULE* suivant;
 }VEHICULE;

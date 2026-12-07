@@ -1,7 +1,7 @@
 #include "libraries.h"
 #include "fonctions_AVL.h"
                                                                             // 1. Fonctions utilitaires
-VICTIME* creerVICTIME(int type, int genre, int age, int gravite){           // 1.1 Fonctions initialisatrices 
+VICTIME* creerVICTIME(int type, int genre, int age, int gravite){           // 1.1 Fonctions initialisatrices (age/birthyear a regler)
     VICTIME* New = malloc(sizeof(VICTIME));
     if(New = NULL) exit(1);
     New->type = type;
@@ -12,7 +12,7 @@ VICTIME* creerVICTIME(int type, int genre, int age, int gravite){           // 1
     return New;
 }
 
-VEHICLE* creerVEHICULE(int vehicle_id, int purpose, VICTIME* tete_vic){
+VEHICULE* creerVEHICULE(int vehicle_id, int purpose, VICTIME* tete_vic){
     VEHICULE* New = malloc(sizeof(VEHICULE));
     if(New = NULL) exit(2);
     New->vehicle_id = vehicle_id;
@@ -52,12 +52,12 @@ VICTIME* InsertVICTIME(VICTIME* pVi, int type, int genre, int age, int gravite) 
     return pVi;
 }
 
-VEHICULE* InsertVEHICULE(VEHICULE* pVe, int vehicle_id, int purpose, VICTIME* tete_vic) {
-    if(pVe==NULL) return creerVEHICULE(vehicle_id, purpose, tete_vic);
+VEHICULE* InsertVEHICULE(VEHICULE* pVe, int vehicule_id, int ttype, VICTIME* tete_vic) {
+    if(pVe==NULL) return creerVEHICULE(vehicule_id, ttype, tete_vic);
     VEHICULE* pCourant = pVe;
 
     while(pCourant->suivant!=NULL) pCourant = pCourant->suivant;
-    pCourant->suivant = creerVEHICULE(vehicle_id, purpose, tete_vic);
+    pCourant->suivant = creerVEHICULE(vehicule_id, ttype, tete_vic);
 
     return pVe;
 }
@@ -89,7 +89,7 @@ CRASH* InsertCRASH(CRASH* pC, int cle, VEHICULE* tete_vec, int* h) {
 
 CRASH* construireCRASH(FILE* f){
     int cle;
-    int year;
+    int annee;
     int col_id;
     char ligne[85];
     CRASH* pC = NULL;
@@ -99,22 +99,22 @@ CRASH* construireCRASH(FILE* f){
     }
     while(fgets(ligne, 85, f) != NULL){
         num++;
-        yearPRCDT = year;
+        anneePRCDT = year;
         if(num !=1){
-            sscanf(ligne, "%d;%d;%*d;%*d;%*d;%*d;%*d;%*d;%*d", &year, &col_id);
+            sscanf(ligne, "%d;%d;%*d;%*d;%*d;%*d;%*d;%*d;%*d", &annee, &col_id);
         }
-        year *= 100000000;
-        cle = year + col_id;
-        if( yearPRCDT != year) pC = InsertCRASH(pC, cle, NULL, &h);
+        annee *= 100000000;
+        cle = annee + col_id;
+        if( anneePRCDT != annee) pC = InsertCRASH(pC, cle, NULL, &h);
     }
     return pC;   
 }
 CRASH* remplirCRASH(CRASH* pC, FILE* f){
     int cle;
-    int year;
+    int annee;
     int col_id;
     int vec_id;
-    int purpose;
+    int ttype;
     char ligne[85];
     if(f == NULL){
         printf("Erreur : fichier introuvable\n");
@@ -123,17 +123,17 @@ CRASH* remplirCRASH(CRASH* pC, FILE* f){
     while(fgets(ligne, 85, f) != NULL){
         num++;
         if(num !=1){
-            sscanf(ligne, "%d;%d;%d;%*d;%*d;%*d;%*d;%*d;%d", &year, &col_id, &vec_id, &purpose);
+            sscanf(ligne, "%d;%d;%d;%*d;%*d;%*d;%*d;%*d;%d", &annee, &col_id, &vec_id, &ttype);
         }
-        year *= 100000000;
-        cle = year + col_id;
-        if(cle == pC->cle) pC->tete_vec = InsertVEHICULE(tete_vec, vec_id, purpose, NULL);
+        annee *= 100000000;
+        cle = annee + col_id;
+        if(cle == pC->cle) pC->tete_vec = InsertVEHICULE(tete_vec, vec_id, ttype, NULL);
     }
     return pC;   
 }
-VEHICLE* remplirVEHICULE(CRASH* pC, VEHICLE* pV, FILE* f){
+VEHICULE* remplirVEHICULE(CRASH* pC, VEHICULE* pV, FILE* f){
     int cle;
-    int year;
+    int annee;
     int col_id;
     int vec_id;
     int type;
@@ -148,10 +148,10 @@ VEHICLE* remplirVEHICULE(CRASH* pC, VEHICLE* pV, FILE* f){
     while(fgets(ligne, 85, f) != NULL){
         num++;
         if(num !=1){
-            sscanf(ligne, "%d;%d;%d;%*d;%*d;%*d;%*d;%*d;%d", &year, &col_id, &vec_id, );
+            sscanf(ligne, "%d;%d;%d;%*d;%*d;%*d;%*d;%*d;%d", &annee, &col_id, &vec_id, );
         }
-        year *= 100000000;
-        cle = year + col_id;
+        annee *= 100000000;
+        cle = annee + col_id;
         if(cle == pC->cle) if(vec_id = pV->vehicule_id) pV->tete_vic = InsertVICTIME(type, genre, age, gravite);
     }
     return pV;   
