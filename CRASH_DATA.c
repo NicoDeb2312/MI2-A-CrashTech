@@ -16,7 +16,7 @@ VEHICULE* creerVEHICULE(int vehicle_id, int purpose, VICTIME* tete_vic){
     VEHICULE* New = malloc(sizeof(VEHICULE));
     if(New = NULL) exit(2);
     New->vehicle_id = vehicle_id;
-    New->purpose = purpose;
+    New->ttype = ttype;
     New->tete_vic = tete_vic;
     New->suivant = NULL;
     return New;
@@ -85,7 +85,7 @@ CRASH* InsertCRASH(CRASH* pC, int cle, VEHICULE* tete_vec, int* h) {
 }                                                                       // 1.2
 // fct qui construit avl remplis des cles ::statusdone::
 // fct qui rempli un crash des ses vehicules ::statusdone::
-// fct qui rempli ses vehicules de ses victimes 
+// fct qui rempli ses vehicules de ses victimes ::statusdone::
 
 CRASH* construireCRASH(FILE* f){
     int cle;
@@ -148,7 +148,7 @@ VEHICULE* remplirVEHICULE(CRASH* pC, VEHICULE* pV, FILE* f){
     while(fgets(ligne, 85, f) != NULL){
         num++;
         if(num !=1){
-            sscanf(ligne, "%d;%d;%d;%*d;%*d;%*d;%*d;%*d;%d", &annee, &col_id, &vec_id, );
+            sscanf(ligne, "%d;%d;%d;%*d;%d;%d;%d;%d;%d", &annee, &col_id, &vec_id, &type, &gravite, &age );
         }
         annee *= 100000000;
         cle = annee + col_id;
