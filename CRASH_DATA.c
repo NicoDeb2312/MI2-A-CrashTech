@@ -84,7 +84,7 @@ CRASH* InsertCRASH(CRASH* pC, int cle, VEHICULE* tete_vec, int* h) {
 	return pC;
 }                                                                       // 1.2
 // fct qui construit avl remplis des cles ::statusdone::
-// fct qui rempli un crash des ses vehicules
+// fct qui rempli un crash des ses vehicules ::statusdone::
 // fct qui rempli ses vehicules de ses victimes 
 
 CRASH* construireCRASH(FILE* f){
@@ -99,13 +99,13 @@ CRASH* construireCRASH(FILE* f){
     }
     while(fgets(ligne, 85, f) != NULL){
         num++;
-        yearb4 = year;
+        yearPRCDT = year;
         if(num !=1){
             sscanf(ligne, "%d;%d;%*d;%*d;%*d;%*d;%*d;%*d;%*d", &year, &col_id);
         }
         year *= 100000000;
         cle = year + col_id;
-        if(cle != year) pC = InsertCRASH(pC, year, NULL, &h);
+        if( yearPRCDT != year) pC = InsertCRASH(pC, cle, NULL, &h);
     }
     return pC;   
 }
@@ -116,7 +116,6 @@ CRASH* remplirCRASH(CRASH* pC, FILE* f){
     int vec_id;
     int purpose;
     char ligne[85];
-    CRASH* pC = NULL;
     if(f == NULL){
         printf("Erreur : fichier introuvable\n");
         return;
@@ -131,6 +130,31 @@ CRASH* remplirCRASH(CRASH* pC, FILE* f){
         if(cle == pC->cle) pC->tete_vec = InsertVEHICULE(tete_vec, vec_id, purpose, NULL);
     }
     return pC;   
+}
+VEHICLE* remplirVEHICULE(CRASH* pC, VEHICLE* pV, FILE* f){
+    int cle;
+    int year;
+    int col_id;
+    int vec_id;
+    int type;
+    int genre;
+    int age;
+    int gravite;
+    char ligne[85];
+    if(f == NULL){
+        printf("Erreur : fichier introuvable\n");
+        return;
+    }
+    while(fgets(ligne, 85, f) != NULL){
+        num++;
+        if(num !=1){
+            sscanf(ligne, "%d;%d;%d;%*d;%*d;%*d;%*d;%*d;%d", &year, &col_id, &vec_id, );
+        }
+        year *= 100000000;
+        cle = year + col_id;
+        if(cle == pC->cle) if(vec_id = pV->vehicule_id) pV->tete_vic = InsertVICTIME(type, genre, age, gravite);
+    }
+    return pV;   
 }
 void remplir(Year tab[] , FILE* f){
     if(f == NULL){
