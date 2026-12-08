@@ -197,6 +197,8 @@ void parcoursPostfixe(pArbre pA) {
 }
 
 
+
+
 int main() {
 	pArbre pA1 = creerAVL(1);
 	pA1 = ajouterFD(pA1,2);

@@ -163,7 +163,15 @@ VEHICULE* remplirVEHICULE(CRASH* pC, VEHICULE* pV, FILE* f){
 }
 
 
-
+CRASH* recherche(CRASH* pA, int e){
+    CRASH* courant = pA;
+    while(courant!=NULL){
+        if(courant->n > e) courant = courant->fg;
+        if(courant->n < e) courant = courant->fd;
+        else return pA;
+    }
+    return NULL;
+}
 
 
 
@@ -194,16 +202,20 @@ VEHICULE* CRASHAVL2(FILE* f){
         }
         annee *= 100000000;
         cle = annee + col_id;
-        if(num=1) {
+        if(num==1) {
             pC = InsertCRASH(pC, cle, NULL, &h);
             pC->tete_vec = InsertVEHICULE(pC->tete_vec, vec_id, ttype, NULL);
             pC->tete_vec->tete_vic = InsertVICTIME(pC->tete_vec->tete_vic, type, genre, gravite, age);
         }
         else{
-            if()
+            CRASH* pA = recherche(pC, cle);
+            if(pA==NULL) pC = InsertCRASH(pC, cle, NULL, &h);
+            pA = recherche(pC, cle);
+            pA->tete_vec = InsertVEHICULE(pA->tete_vec, vec_id, ttype, NULL);
+            pA->tete_vec->tete_vic = InsertVICTIME(pA->tete_vec->tete_vic, type, genre, gravite, age);   
         }
     }
-    return pV;   
+    return pC;   
 }
 
 
