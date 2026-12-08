@@ -20,7 +20,7 @@ typedef struct VEHICULE{
 }VEHICULE;
 
 typedef struct CRASH{
-    int cle;
+    long long cle;
     int equilibre;
     VEHICULE* tete_vec;
     struct CRASH* fg;

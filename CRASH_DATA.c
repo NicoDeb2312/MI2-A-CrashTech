@@ -90,7 +90,7 @@ CRASH* InsertCRASH(CRASH* pC, int cle, VEHICULE* tete_vec, int* h) {
 
 CRASH* construireCRASH(FILE* f){
     int num = 0;
-    int cle;
+    long long cle;
     int annee;
     int anneePRCDT;
     int col_id;
@@ -114,7 +114,7 @@ CRASH* construireCRASH(FILE* f){
 }
 CRASH* remplirCRASH(CRASH* pC, FILE* f){
     int num = 0;
-    int cle;
+    long long cle;
     int annee;
     int col_id;
     int vec_id;
@@ -137,7 +137,7 @@ CRASH* remplirCRASH(CRASH* pC, FILE* f){
 }
 VEHICULE* remplirVEHICULE(CRASH* pC, VEHICULE* pV, FILE* f){
     int num = 0;
-    int cle;
+    long long cle;
     int annee;
     int col_id;
     int vec_id;
