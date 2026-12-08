@@ -188,37 +188,32 @@ VEHICULE* rechercheVEHICULE(VEHICULE* pV, int vec_id){
 
 CRASH* CRASHAVL2(FILE* f){
     CRASH* pC = NULL;
+    int* h = 0;
     int num = 0;
-    long long cle;
-    long long annee;
-    int col_id;
-    int vec_id;
-    int type;
-    int genre;
-    int age;
-    int gravite;
-    char ligne[85];
+    long long cle, annee;
+    int col_id, vec_id, type, genre, age, gravite, ttype;
+    
+    char ligne[128];
     if(f == NULL){
         printf("Erreur : fichier introuvable\n");
         return NULL;
     }
-    while(fgets(ligne, 85, f) != NULL){
+    while(fgets(ligne, 128, f) != NULL){
         num++;
-        if(num !=1){
-            sscanf(ligne, "%d;%d;%d;%*d;%d;%d;%d;%d;%d", &annee, &col_id, &vec_id, &type, &gravite, &genre, &age, &purpose);
-        }
+        if(num =1) continue;
+        sscanf(ligne, "%lld;%d;%d;%*d;%d;%d;%d;%d;%d", &annee, &col_id, &vec_id, &type, &gravite, &genre, &age, &ttype);
         annee *= 100000000;
         cle = annee + col_id;
         
         CRASH* pA = rechercheCRASH(pC, cle);
-        if(pA==NULL) pC = InsertCRASH(pC, cle, NULL, &h);
+        if(pA==NULL) pC = InsereCRASH(pC, cle, NULL, &h);
         pA = rechercheCRASH(pC, cle);
 
         VEHICULE* pV = rechercheVEHICULE(pA->tete_vec, vec_id);
         if(pV==NULL) pA->tete_vec = InsereVEHICULE(pA->tete_vec, vec_id, ttype ,NULL);
         pV = rechercheVEHICULE(pA->tete_vec, vec_id);
 
-        pV->tete_vic = InsereVICTIME(pA->tete_vec->tete_vic, type, genre, gravite, age);   
+        pV->tete_vic = InsereVICTIME(pV->tete_vic, type, genre, gravite, age);   
         
     }
     return pC;   
