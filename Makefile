@@ -4,11 +4,14 @@ main.o : main.c
 	gcc -c main.c -o main.o
 
 #--NICOLAS--#
-year_data.o : YEAR_DATA.c libraries.h 
+display.o : display.c libraries.h 
+	gcc -c display.c -o display.o
+
+year_data.o : YEAR_DATA.c libraries.h display.o
 	gcc -c YEAR_DATA.c -o year_data.o
 
-crashTech: main.o year_data.o
-	gcc main.o year_data.o -o crashTech
+crashTech: main.o year_data.o display.o
+	gcc main.o year_data.o display.o -o crashTech
 	rm -f *.o
 
 #--CLEMENT--#
