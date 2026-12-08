@@ -43,7 +43,7 @@ void CRASH_DATA(char* name){
     CRASH* C = NULL;
 }
 
-VICTIME* InsertVICTIME(VICTIME* pVi, int type, int genre, int age, int gravite) {         // 1.2 Fonctions pour remplir liste chainée/AVL
+VICTIME* InsereVICTIME(VICTIME* pVi, int type, int genre, int age, int gravite) {         // 1.2 Fonctions pour remplir liste chainée/AVL
     if(pVi==NULL) return creerVICTIME(type,genre,age,gravite);
     VICTIME* pCourant = pVi;
 
@@ -53,7 +53,7 @@ VICTIME* InsertVICTIME(VICTIME* pVi, int type, int genre, int age, int gravite) 
     return pVi;
 }
 
-VEHICULE* InsertVEHICULE(VEHICULE* pVe, int vehicule_id, int ttype, VICTIME* tete_vic) {
+VEHICULE* InsereVEHICULE(VEHICULE* pVe, int vehicule_id, int ttype, VICTIME* tete_vic) {
     if(pVe==NULL) return creerVEHICULE(vehicule_id, ttype, tete_vic);
     VEHICULE* pCourant = pVe;
 
@@ -63,17 +63,17 @@ VEHICULE* InsertVEHICULE(VEHICULE* pVe, int vehicule_id, int ttype, VICTIME* tet
     return pVe;
 }
 
-CRASH* InsertCRASH(CRASH* pC, int cle, VEHICULE* tete_vec, int* h) {
+CRASH* InsereCRASH(CRASH* pC, int cle, VEHICULE* tete_vec, int* h) {
 	if(pC==NULL) {
 		*h = 1;
 		return creerCRASH(cle, tete_vec);
 	}
 
 	if(cle < pC->cle) {
-		return pC->fg = insererCRASH(pA->fg,cle,tete_vec,h);
+		return pC->fg = insereCRASH(pA->fg,cle,tete_vec,h);
 		*h = -(*h);
 	}
-	else return pC->fd = insererCRASH(pA->fd,cle,tete_vec,h);
+	else return pC->fd = insereCRASH(pA->fd,cle,tete_vec,h);
 
 	if(h!=0) {
 		pC->equilibre = pC->equilibre + *h;
@@ -108,7 +108,7 @@ CRASH* construireCRASH(FILE* f){
         }
         annee *= 100000000;
         cle = annee + col_id;
-        if( anneePRCDT != annee) pC = InsertCRASH(pC, cle, NULL, &h);
+        if( anneePRCDT != annee) pC = InsereCRASH(pC, cle, NULL, &h);
     }
     return pC;   
 }
@@ -131,7 +131,7 @@ CRASH* remplirCRASH(CRASH* pC, FILE* f){
         }
         annee *= 100000000;
         cle = annee + col_id;
-        if(cle == pC->cle) pC->tete_vec = InsertVEHICULE(pC->tete_vec, vec_id, ttype, NULL);
+        if(cle == pC->cle) pC->tete_vec = InsereVEHICULE(pC->tete_vec, vec_id, ttype, NULL);
     }
     return pC;   
 }
@@ -157,7 +157,7 @@ VEHICULE* remplirVEHICULE(CRASH* pC, VEHICULE* pV, FILE* f){
         }
         annee *= 100000000;
         cle = annee + col_id;
-        if(cle == pC->cle) if(vec_id = pV->vehicule_id) pV->tete_vic = InsertVICTIME(pV->tete_vic,type, genre, age, gravite);
+        if(cle == pC->cle) if(vec_id = pV->vehicule_id) pV->tete_vic = InsereVICTIME(pV->tete_vic,type, genre, age, gravite);
     }
     return pV;   
 }
@@ -209,19 +209,17 @@ CRASH* CRASHAVL2(FILE* f){
         }
         annee *= 100000000;
         cle = annee + col_id;
-        if(num==2) {
-            pC = InsertCRASH(pC, cle, NULL, &h);
-            pC->tete_vec = InsertVEHICULE(pC->tete_vec, vec_id, ttype, NULL);
-            pC->tete_vec->tete_vic = InsertVICTIME(pC->tete_vec->tete_vic, type, genre, gravite, age);
-        }
-        else{
-            CRASH* pA = rechercheCRASH(pC, cle);
-            if(pA==NULL) pC = InsertCRASH(pC, cle, NULL, &h);
-            pA = rechercheCRASH(pC, cle);
-            VEHICULE* pV = rechercheVEHICULE(pA->tete_vec, vec_id);
-            pA->tete_vec = InsertVEHICULE(pA->tete_vec, vec_id, ttype, NULL);
-            pA->tete_vec->tete_vic = InsertVICTIME(pA->tete_vec->tete_vic, type, genre, gravite, age);   
-        }
+        
+        CRASH* pA = rechercheCRASH(pC, cle);
+        if(pA==NULL) pC = InsertCRASH(pC, cle, NULL, &h);
+        pA = rechercheCRASH(pC, cle);
+
+        VEHICULE* pV = rechercheVEHICULE(pA->tete_vec, vec_id);
+        if(pV==NULL) pA->tete_vec = InsereVEHICULE(pA->tete_vec, vec_id, ttype ,NULL);
+        pV = rechercheVEHICULE(pA->tete_vec, vec_id);
+
+        pV->tete_vic = InsereVICTIME(pA->tete_vec->tete_vic, type, genre, gravite, age);   
+        
     }
     return pC;   
 }
