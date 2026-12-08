@@ -181,14 +181,7 @@ VEHICULE* rechercheVEHICULE(VEHICULE* pV, int vec_id){
     }
     return NULL;
 }
-VICTIME* rechercheVEHICULE(VICTIME* pV, int vic_id){
-    VICTIME* courant = pV;
-    while(courant!=NULL){
-        if(courant->vec_id != vec_id) courant = courant->suivant;
-        else return pV;        
-    }
-    return NULL;
-}
+
 
 
 
@@ -222,9 +215,10 @@ CRASH* CRASHAVL2(FILE* f){
             pC->tete_vec->tete_vic = InsertVICTIME(pC->tete_vec->tete_vic, type, genre, gravite, age);
         }
         else{
-            CRASH* pA = recherche(pC, cle);
+            CRASH* pA = rechercheCRASH(pC, cle);
             if(pA==NULL) pC = InsertCRASH(pC, cle, NULL, &h);
-            pA = recherche(pC, cle);
+            pA = rechercheCRASH(pC, cle);
+            VEHICULE* pV = rechercheVEHICULE(pA->tete_vec, vec_id);
             pA->tete_vec = InsertVEHICULE(pA->tete_vec, vec_id, ttype, NULL);
             pA->tete_vec->tete_vic = InsertVICTIME(pA->tete_vec->tete_vic, type, genre, gravite, age);   
         }
