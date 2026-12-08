@@ -153,7 +153,7 @@ VEHICULE* remplirVEHICULE(CRASH* pC, VEHICULE* pV, FILE* f){
     while(fgets(ligne, 85, f) != NULL){
         num++;
         if(num !=1){
-            sscanf(ligne, "%d;%d;%d;%*d;%d;%d;%d;%d;%d", &annee, &col_id, &vec_id, &type, &gravite, &age );
+            sscanf(ligne, "%d;%d;%d;%*d;%d;%d;%*d;%d;%*d", &annee, &col_id, &vec_id, &type, &gravite, &age );
         }
         annee *= 100000000;
         cle = annee + col_id;
@@ -161,6 +161,53 @@ VEHICULE* remplirVEHICULE(CRASH* pC, VEHICULE* pV, FILE* f){
     }
     return pV;   
 }
+
+
+
+
+
+
+
+
+
+
+VEHICULE* CRASHAVL2(CRASH* pC, VEHICULE* pV, FILE* f){
+    int num = 0;
+    long long cle;
+    long long annee;
+    int col_id;
+    int vec_id;
+    int type;
+    int genre;
+    int age;
+    int gravite;
+    char ligne[85];
+    if(f == NULL){
+        printf("Erreur : fichier introuvable\n");
+        return NULL;
+    }
+    while(fgets(ligne, 85, f) != NULL){
+        num++;
+        if(num !=1){
+            sscanf(ligne, "%d;%d;%d;%*d;%d;%d;%*d;%d;%d", &annee, &col_id, &vec_id, &type, &gravite, &age, &purpose);
+        }
+        annee *= 100000000;
+        cle = annee + col_id;
+        
+    }
+    return pV;   
+}
+
+
+
+
+
+
+
+
+
+
+
 void doubleRemplir(FILE* f ,CRASH* pC){
     if(pC==NULL) return;
 
