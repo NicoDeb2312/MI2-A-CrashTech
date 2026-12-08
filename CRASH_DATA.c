@@ -171,7 +171,8 @@ VEHICULE* remplirVEHICULE(CRASH* pC, VEHICULE* pV, FILE* f){
 
 
 
-VEHICULE* CRASHAVL2(CRASH* pC, VEHICULE* pV, FILE* f){
+VEHICULE* CRASHAVL2(FILE* f){
+    CRASH* pC = NULL;
     int num = 0;
     long long cle;
     long long annee;
@@ -189,11 +190,18 @@ VEHICULE* CRASHAVL2(CRASH* pC, VEHICULE* pV, FILE* f){
     while(fgets(ligne, 85, f) != NULL){
         num++;
         if(num !=1){
-            sscanf(ligne, "%d;%d;%d;%*d;%d;%d;%*d;%d;%d", &annee, &col_id, &vec_id, &type, &gravite, &age, &purpose);
+            sscanf(ligne, "%d;%d;%d;%*d;%d;%d;%d;%d;%d", &annee, &col_id, &vec_id, &type, &gravite, &genre, &age, &purpose);
         }
         annee *= 100000000;
         cle = annee + col_id;
-        
+        if(num=1) {
+            pC = InsertCRASH(pC, cle, NULL, &h);
+            pC->tete_vec = InsertVEHICULE(pC->tete_vec, vec_id, ttype, NULL);
+            pC->tete_vec->tete_vic = InsertVICTIME(pC->tete_vec->tete_vic, type, genre, gravite, age);
+        }
+        else{
+            if()
+        }
     }
     return pV;   
 }
