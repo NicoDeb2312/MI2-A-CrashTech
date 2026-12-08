@@ -98,7 +98,7 @@ CRASH* construireCRASH(FILE* f){
     CRASH* pC = NULL;
     if(f == NULL){
         printf("Erreur : fichier introuvable\n");
-        return;
+        return NULL;
     }
     while(fgets(ligne, 85, f) != NULL){
         num++;
@@ -122,7 +122,7 @@ CRASH* remplirCRASH(CRASH* pC, FILE* f){
     char ligne[85];
     if(f == NULL){
         printf("Erreur : fichier introuvable\n");
-        return;
+        return NULL;
     }
     while(fgets(ligne, 85, f) != NULL){
         num++;
@@ -148,7 +148,7 @@ VEHICULE* remplirVEHICULE(CRASH* pC, VEHICULE* pV, FILE* f){
     char ligne[85];
     if(f == NULL){
         printf("Erreur : fichier introuvable\n");
-        return;
+        return NULL;
     }
     while(fgets(ligne, 85, f) != NULL){
         num++;
@@ -160,4 +160,21 @@ VEHICULE* remplirVEHICULE(CRASH* pC, VEHICULE* pV, FILE* f){
         if(cle == pC->cle) if(vec_id = pV->vehicule_id) pV->tete_vic = InsertVICTIME(pV->tete_vic,type, genre, age, gravite);
     }
     return pV;   
+}
+void doubleRemplir(FILE* f ,CRASH* pC){
+    if(pC==NULL) return;
+
+    remplirCRASH(pC, f);
+    remplirVEHICULE(pC, pC->tete_vec , f);
+    doubleRemplir(f, pC->fg);
+    doubleRemplir(f, pC->fd);
+}
+CRASH* CRASHAVL(FILE* f){
+    CRASH* pC = NULL;
+    if(f == NULL){
+        printf("Erreur : fichier introuvable\n");
+        return NULL;
+    pC = construireCRASH;
+    doubleRemplir(pC);
+    return pC;
 }
