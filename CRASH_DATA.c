@@ -163,7 +163,7 @@ VEHICULE* remplirVEHICULE(CRASH* pC, VEHICULE* pV, FILE* f){
 }
 
 
-CRASH* recherche(CRASH* pA, int e){
+CRASH* rechercheCRASH(CRASH* pA, int cle){
     CRASH* courant = pA;
     while(courant!=NULL){
         if(courant->n > e) courant = courant->fg;
@@ -173,13 +173,27 @@ CRASH* recherche(CRASH* pA, int e){
     return NULL;
 }
 
+VEHICULE* rechercheVEHICULE(VEHICULE* pV, int vec_id){
+    VEHICULE* courant = pV;
+    while(courant!=NULL){
+        if(courant->vec_id != vec_id) courant = courant->suivant;
+        else return pV;        
+    }
+    return NULL;
+}
+VICTIME* rechercheVEHICULE(VICTIME* pV, int vic_id){
+    VICTIME* courant = pV;
+    while(courant!=NULL){
+        if(courant->vec_id != vec_id) courant = courant->suivant;
+        else return pV;        
+    }
+    return NULL;
+}
 
 
 
 
-
-
-VEHICULE* CRASHAVL2(FILE* f){
+CRASH* CRASHAVL2(FILE* f){
     CRASH* pC = NULL;
     int num = 0;
     long long cle;
@@ -202,7 +216,7 @@ VEHICULE* CRASHAVL2(FILE* f){
         }
         annee *= 100000000;
         cle = annee + col_id;
-        if(num==1) {
+        if(num==2) {
             pC = InsertCRASH(pC, cle, NULL, &h);
             pC->tete_vec = InsertVEHICULE(pC->tete_vec, vec_id, ttype, NULL);
             pC->tete_vec->tete_vic = InsertVICTIME(pC->tete_vec->tete_vic, type, genre, gravite, age);
