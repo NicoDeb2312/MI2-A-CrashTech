@@ -26,6 +26,7 @@ CRASH* creerCRASH(int cle, VEHICULE* tete_vec){
     CRASH* New = malloc(sizeof(CRASH));
     if(New = NULL) exit(3);
     New->cle = cle;
+    New->equilibre = 0;
     New->tete_vec = tete_vec;
     New->fg = NULL;
     New->fd = NULL;
@@ -68,11 +69,11 @@ CRASH* InsertCRASH(CRASH* pC, int cle, VEHICULE* tete_vec, int* h) {
 		return creerCRASH(cle, tete_vec);
 	}
 
-	if(e < pC->n) {
-		return pC->fg = insererAVL(pA->fg,cle,tete_vec,h);
+	if(cle < pC->cle) {
+		return pC->fg = insererCRASH(pA->fg,cle,tete_vec,h);
 		*h = -(*h);
 	}
-	else return pC->fd = insererAVL(pA->fd,cle,tete_vec,h);
+	else return pC->fd = insererCRASH(pA->fd,cle,tete_vec,h);
 
 	if(h!=0) {
 		pC->equilibre = pC->equilibre + *h;
@@ -88,8 +89,10 @@ CRASH* InsertCRASH(CRASH* pC, int cle, VEHICULE* tete_vec, int* h) {
 // fct qui rempli ses vehicules de ses victimes ::statusdone::
 
 CRASH* construireCRASH(FILE* f){
+    int num = 0;
     int cle;
     int annee;
+    int anneePRCDT;
     int col_id;
     char ligne[85];
     CRASH* pC = NULL;
@@ -99,7 +102,7 @@ CRASH* construireCRASH(FILE* f){
     }
     while(fgets(ligne, 85, f) != NULL){
         num++;
-        anneePRCDT = year;
+        anneePRCDT = annee;
         if(num !=1){
             sscanf(ligne, "%d;%d;%*d;%*d;%*d;%*d;%*d;%*d;%*d", &annee, &col_id);
         }
@@ -110,6 +113,7 @@ CRASH* construireCRASH(FILE* f){
     return pC;   
 }
 CRASH* remplirCRASH(CRASH* pC, FILE* f){
+    int num = 0;
     int cle;
     int annee;
     int col_id;
@@ -127,11 +131,12 @@ CRASH* remplirCRASH(CRASH* pC, FILE* f){
         }
         annee *= 100000000;
         cle = annee + col_id;
-        if(cle == pC->cle) pC->tete_vec = InsertVEHICULE(tete_vec, vec_id, ttype, NULL);
+        if(cle == pC->cle) pC->tete_vec = InsertVEHICULE(pC->tete_vec, vec_id, ttype, NULL);
     }
     return pC;   
 }
 VEHICULE* remplirVEHICULE(CRASH* pC, VEHICULE* pV, FILE* f){
+    int num = 0;
     int cle;
     int annee;
     int col_id;
@@ -152,50 +157,7 @@ VEHICULE* remplirVEHICULE(CRASH* pC, VEHICULE* pV, FILE* f){
         }
         annee *= 100000000;
         cle = annee + col_id;
-        if(cle == pC->cle) if(vec_id = pV->vehicule_id) pV->tete_vic = InsertVICTIME(type, genre, age, gravite);
+        if(cle == pC->cle) if(vec_id = pV->vehicule_id) pV->tete_vic = InsertVICTIME(pV->tete_vic,type, genre, age, gravite);
     }
     return pV;   
-}
-void remplir(Year tab[] , FILE* f){
-    if(f == NULL){
-        printf("Erreur : fichier introuvable\n");
-        return;
-    }
-    for(int i = 0; i<20;i++){
-        tab[i].year = FIRST_YEAR + i;
-        tab[i].nb_crash = 0;
-        for(int j = 0; j<4; j++){
-            tab[i].severity[j] = 0;
-        }
-    }
-    int year;
-    int id;
-    int severity;
-    char ligne[85];
-    int num = 0;
-    while(fgets(ligne, 85, f) != NULL){
-        num++;
-        if(num !=1){
-            sscanf(ligne, "%d;%d;%*d;%*d;%*d;%*d;%*d;%*d;%*d", &year, &id,)!=3)
-                
-            }
-            else if(year < FIRST_YEAR || year > LAST_YEAR){
-                printf("Année %d invalide !\n", year);
-            }
-            else{
-                if(id > tab[year - FIRST_YEAR].nb_crash){
-                    tab[year - FIRST_YEAR].nb_crash = id;
-                }
-
-                if(severity >= 1 && severity <= 4){
-                    tab[year - FIRST_YEAR].severity[severity-1]++;
-                }
-                else{
-                    printf("Severity non valide pour accident id=%d année=%d !\n", id, year);
-                }
-            }
-        }
-    }
-    printf("Le nombre d'accident en %d est %d (%d,%d,%d,%d)\n", tab[0].year, tab[0].nb_crash, tab[0].severity[0], tab[0].severity[1], tab[0].severity[2], tab[0].severity[3]);
-    printf("Le nombre d'accident en %d est %d (%d,%d,%d,%d)\n", tab[5].year, tab[5].nb_crash, tab[5].severity[0], tab[5].severity[1], tab[5].severity[2], tab[5].severity[3]);
 }

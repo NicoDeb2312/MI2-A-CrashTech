@@ -21,6 +21,7 @@ typedef struct VEHICULE{
 
 typedef struct CRASH{
     int cle;
+    int equilibre;
     VEHICULE* tete_vec;
     struct CRASH* fg;
     struct CRASH* fd;
