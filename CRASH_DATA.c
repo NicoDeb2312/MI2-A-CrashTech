@@ -174,7 +174,7 @@ CRASH* CRASHAVL(FILE* f){
     if(f == NULL){
         printf("Erreur : fichier introuvable\n");
         return NULL;
-    pC = construireCRASH;
-    doubleRemplir(pC);
+    pC = construireCRASH(f);
+    doubleRemplir(f, pC);
     return pC;
 }
