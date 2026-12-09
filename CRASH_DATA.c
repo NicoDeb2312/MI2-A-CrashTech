@@ -122,7 +122,7 @@ char* ttypeEcrit(int ttype){
 void afficherVEHICULES(CRASH* pC){
     if(pC==NULL) return;
     VEHICULE* pVcourant = pC->tete_vec;
-    printf("Voici la liste des véhicules impliqués");
+    printf("Voici la liste des véhicules impliqués\n");
     while(pVCourant!=NULL){
         printf("ID du véhicule :%d, Type de trajet:%d\n", pVcourant->vec_id, ttypeEcrit(pVCourant->ttype));
         pVCourant = pVCourant->suivant;
@@ -131,7 +131,7 @@ void afficherVEHICULES(CRASH* pC){
 void afficherVICTIMES(VEHICULE* pVe){
     if(pC==NULL) return;
     VICTIME* pViCourant = pVe->tete_vic;
-    printf("Voici la liste des victimes impliqués");
+    printf("Voici la liste des victimes impliqués avec le véhicule %d\n", pVe->vec_id);
     while(pViCourant!=NULL){
         printf("Genre :%d, Age :%d, Gravite de la blessure :%d\n", genreEcrit(pViCourant->genre), pViCourant->age, graviteEcrit(pViCourant->gravite));
         pVCourant = pVCourant->suivant;
@@ -175,12 +175,24 @@ CRASH* CRASHAVL2(FILE* f){
 
 void CRASH_DATA(char* name){
     FILE* f;
+    long long cle=0;
     f = fopen(name, "r");
     if(f == NULL){
         printf("Erreur : fichier introuvable\n");
         return;
     }
-    CRASH* C = NULL;
+    CRASH* C = CRASHAVL2(f);
+    printf("Quelle est l'année et l'ID de l'accident? (écrire sans espaces)\n");
+    scanf("%lld", &cle);
+
+    CRASH* pA = rechercheCRASH(C, cle);
+    afficherVEHICULES(pA);
+
+    VEHICULE* pV = pA->tete_vec;
+    while(pV!=NULL){
+        afficherVICTIMES(pV->tete_vic);
+        pV = pV->suivant;
+    }
 }
 
 
