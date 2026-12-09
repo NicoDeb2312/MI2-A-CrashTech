@@ -100,16 +100,28 @@ VEHICULE* rechercheVEHICULE(VEHICULE* pV, int vec_id){
     return NULL;
 }
 char* genreEcrit(int genre){
-    homme[] = {'h','o','m','m','e'};
-    femme[] = {'f','e','m','m','e'};
-    so[] = {'s','/','o'};
-    if(genre==1) return homme[];
-    else if(genre==2) return homme[];
-    else return so[];
+    if(genre==1) return "homme";
+    else if(genre==2) return "femme";
+    else return "Non precisé";
+}
+char* graviteEcrit(int gravite){
+    if(gravite==1) return "indemne";
+    else if(gravite==2) return "tué";
+    else if(gravite==3) return "blessé gravement"
+    else return "blessé légerement"
+}
+char* ttypeEcrit(int ttype){
+    if(ttype== -1 || ttype==0) return "non renseigné";
+    else if(ttype==1) return "Domicile - Travail";
+    else if(ttype==2) return "Domicile - école";
+    else if(ttype==3) return "Courses";
+    else if(ttype==4) return "Déplacement professionel";
+    else if(ttype==5) return "Loisirs";
+    else return "Autre type de trajet";
 }
 void afficherVEHICULES(CRASH* pC){
     if(pC==NULL) return;
-    CRASH* pVcourant = pC->tete_vec;
+    VEHICULE* pVcourant = pC->tete_vec;
     printf("Voici la liste des véhicules impliqués");
     while(pVCourant!=NULL){
         printf("ID du véhicule :%d, Type de trajet:%d\n", pVcourant->vec_id, pVCourant->ttype);
@@ -118,7 +130,7 @@ void afficherVEHICULES(CRASH* pC){
 }
 void afficherVICTIMES(VEHICULE* pVe){
     if(pC==NULL) return;
-    CRASH* pViCourant = pVe->tete_vic;
+    VICTIME* pViCourant = pVe->tete_vic;
     printf("Voici la liste des victimes impliqués");
     while(pViCourant!=NULL){
         printf("Genre :%d, Age :%d, Gravite de la blessure :%d\n", genreEcrit(pViCourant->genre), pViCourant->age, pViCourant->gravite);
