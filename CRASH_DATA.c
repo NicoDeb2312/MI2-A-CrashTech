@@ -100,6 +100,15 @@ VEHICULE* rechercheVEHICULE(VEHICULE* pV, int vec_id){
     return NULL;
 }
 
+void afficherVEHICULES(CRASH* pC){
+    if(pC==NULL) return;
+    CRASH* pVcourant = pC->tete_vec;
+    printf("Voici la liste des véhicules impliqués");
+    while(pVCourant!=NULL){
+        printf("ID du véhicule :%d, Type de trajet:%d\n", pVcourant->vec_id, pVCourant->ttype);
+        pVCourant = pVCourant->suivant;
+    }
+}
 
 
 
