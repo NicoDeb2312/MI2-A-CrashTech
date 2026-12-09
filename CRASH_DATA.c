@@ -99,7 +99,14 @@ VEHICULE* rechercheVEHICULE(VEHICULE* pV, int vec_id){
     }
     return NULL;
 }
-
+char* genreEcrit(int genre){
+    homme[] = {'h','o','m','m','e'};
+    femme[] = {'f','e','m','m','e'};
+    so[] = {'s','/','o'};
+    if(genre==1) return homme[];
+    else if(genre==2) return homme[];
+    else return so[];
+}
 void afficherVEHICULES(CRASH* pC){
     if(pC==NULL) return;
     CRASH* pVcourant = pC->tete_vec;
@@ -109,7 +116,15 @@ void afficherVEHICULES(CRASH* pC){
         pVCourant = pVCourant->suivant;
     }
 }
-
+void afficherVICTIMES(VEHICULE* pVe){
+    if(pC==NULL) return;
+    CRASH* pViCourant = pVe->tete_vic;
+    printf("Voici la liste des victimes impliqués");
+    while(pViCourant!=NULL){
+        printf("Genre :%d, Age :%d, Gravite de la blessure :%d\n", genreEcrit(pViCourant->genre), pViCourant->age, pViCourant->gravite);
+        pVCourant = pVCourant->suivant;
+    }
+}
 
 
 CRASH* CRASHAVL2(FILE* f){
