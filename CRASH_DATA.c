@@ -124,7 +124,7 @@ void afficherVEHICULES(CRASH* pC){
     VEHICULE* pVcourant = pC->tete_vec;
     printf("Voici la liste des véhicules impliqués");
     while(pVCourant!=NULL){
-        printf("ID du véhicule :%d, Type de trajet:%d\n", pVcourant->vec_id, pVCourant->ttype);
+        printf("ID du véhicule :%d, Type de trajet:%d\n", pVcourant->vec_id, ttypeEcrit(pVCourant->ttype));
         pVCourant = pVCourant->suivant;
     }
 }
@@ -133,7 +133,7 @@ void afficherVICTIMES(VEHICULE* pVe){
     VICTIME* pViCourant = pVe->tete_vic;
     printf("Voici la liste des victimes impliqués");
     while(pViCourant!=NULL){
-        printf("Genre :%d, Age :%d, Gravite de la blessure :%d\n", genreEcrit(pViCourant->genre), pViCourant->age, pViCourant->gravite);
+        printf("Genre :%d, Age :%d, Gravite de la blessure :%d\n", genreEcrit(pViCourant->genre), pViCourant->age, graviteEcrit(pViCourant->gravite));
         pVCourant = pVCourant->suivant;
     }
 }
