@@ -4,6 +4,7 @@
 #define LAST_YEAR 2024
 #define TITLE "Affichage/title.txt"
 #define MENU "Affichage/menu.txt"
+#define ANNEE "Affichage/affichageAnnee.txt"
 
 // Colors used for the style and the readability of the datas
 #define BLACK "\033[30m"

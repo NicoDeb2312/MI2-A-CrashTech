@@ -51,7 +51,7 @@ void remplir(Year tab[] , FILE* f){
     }
 }
 
-int YEAR_DATA(char* name){
+int YEAR_DATA(char* name, int titreInvalide){
     FILE* f;
     f = fopen(name, "r");
     if(f == NULL){
@@ -59,7 +59,7 @@ int YEAR_DATA(char* name){
         return 1;
     }
     printf(BLINKCURSOR);
-    printMenu(0);
+    printMenu(0, titreInvalide);
     Year tab[20];
     remplir(tab, f);
     char rep[10];
@@ -79,12 +79,7 @@ int YEAR_DATA(char* name){
                 printMenuTitle(1);
             }
         } while (verif != 1 || year < FIRST_YEAR || year > LAST_YEAR);
-        clearTerminal();
-        printf("Le nombre d'accident en %d est %d (%d,%d,%d,%d)\n", year, tab[year - FIRST_YEAR].nb_crash, tab[year - FIRST_YEAR].severity[1], tab[year - FIRST_YEAR].severity[2], tab[year - FIRST_YEAR].severity[3], tab[year - FIRST_YEAR].severity[4]);
-        if(tab[year - FIRST_YEAR].severity[0]!=0){
-            printf("%d sévérité(s) inconnue(s) ou non valide(s)\n", tab[year - FIRST_YEAR].severity[0]);
-        }
-        printf("Appuyer sur ENTRER pour continuer ...\n");
+        printAnnee(year, tab[year - FIRST_YEAR].nb_crash, tab[year - FIRST_YEAR].severity[0], tab[year - FIRST_YEAR].severity[1], tab[year - FIRST_YEAR].severity[2], tab[year - FIRST_YEAR].severity[3], tab[year - FIRST_YEAR].severity[4]);
         waitEnter();
         printMenuTitle(0);
     }

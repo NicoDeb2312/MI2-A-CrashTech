@@ -1,0 +1,10 @@
+------------------------ %d -----------------------
+     - %d accidenté(s) indemne(s)
+     - %d accidenté(s) tué(s)
+     - %d accidenté(s) blessé(s) gravement
+     - %d accidenté(s) blessé(s) légerement
+     - %d sévérité(s) inconnue(s) ou non valide(s)
+
+          → %d accidents au total
+-----------------------------------------------------
+Appuyer sur │ENTRER│ pour continuer ...

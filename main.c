@@ -19,11 +19,11 @@ int main(int argc, char *argv[]) {
         exit(1);
     }
 
-	printTitle();
+	int titreInvalide = printTitle();
 
     char* filename = fileName(argv[2]);
     if(strcmp(argv[1], "YEAR_DATA") == 0){
-        if(YEAR_DATA(filename)){
+        if(YEAR_DATA(filename, titreInvalide)){
             printf("Fin du programme : %s\n", argv[1]);
             return 0;
         }

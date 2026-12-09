@@ -11,5 +11,15 @@
                       | → 2005
                       ╰-−------╯
      Veuillez entrer une année entre 2005 et 2024 ...
-                |QUITTER| avec "exit"
+                │QUITTER│ avec "exit"
+-----------------------------------------------------
+
+------------------------ 2005 -----------------------
+     - 80272 accidenté(s) indemne(s)
+     - 5543 accidenté(s) tué(s)
+     - 40792 accidenté(s) blessé(s) gravement
+     - 70891 accidenté(s) blessé(s) légerement
+     - 0 sévérité(s) inconnue(s) ou non valide(s)
+
+          → 87954 accidents au total
 -----------------------------------------------------
