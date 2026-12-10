@@ -6,9 +6,9 @@
 #include <unistd.h>
 
 // Project files
-#include "constants.h"
-#include "structure.h"
+#include "constantes.h"
+#include "structures.h"
 #include "year_data.h"
 #include "age_data.h"
 #include "crash_data.h"
-#include "display.h"
+#include "affichage.h"

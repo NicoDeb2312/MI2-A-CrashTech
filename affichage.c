@@ -1,4 +1,4 @@
-#include "libraries.h"
+#include "bibliotheque.h"
 
 void effacerTerminal() {
     printf("\033[2J\033[3J\033[H");

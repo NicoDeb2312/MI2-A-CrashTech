@@ -1,4 +1,4 @@
-#include "libraries.h"
+#include "bibliotheque.h"
 #include "fonctions_AVL.h"
                                                                             // 1. Fonctions utilitaires
 VICTIME* creerVICTIME(int annee, int type, int genre, int anneeNe, int gravite){           // 1.1 Fonctions initialisatrices (age/birthyear a regler)
@@ -123,15 +123,15 @@ void afficherVEHICULES(CRASH* pC){
     if(pC==NULL) return;
     VEHICULE* pVcourant = pC->tete_vec;
     printf("Voici la liste des véhicules impliqués\n");
-    while(pVCourant!=NULL){
-        printf("ID du véhicule :%d, Type de trajet:%s\n", pVcourant->vec_id, ttypeEcrit(pVCourant->ttype));
-        pVCourant = pVCourant->suivant;
+    while(pVcourant!=NULL){
+        printf("ID du véhicule :%d, Type de trajet:%s\n", pVcourant->vehicule_id, ttypeEcrit(pVcourant->ttype));
+        pVcourant = pVcourant->suivant;
     }
 }
 void afficherVICTIMES(VEHICULE* pVe){
     if(pVe==NULL) return;
     VICTIME* pViCourant = pVe->tete_vic;
-    printf("Voici la liste des victimes impliqués avec le véhicule %d\n", pVe->vec_id);
+    printf("Voici la liste des victimes impliqués avec le véhicule %d\n", pVe->vehicule_id);
     while(pViCourant!=NULL){
         printf("Genre :%s, Age :%d, Gravite de la blessure :%s\n", genreEcrit(pViCourant->genre), pViCourant->age, graviteEcrit(pViCourant->gravite));
         pViCourant = pViCourant->suivant;
