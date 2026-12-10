@@ -32,50 +32,6 @@ CRASH* creerCRASH(int cle, VEHICULE* tete_vec){
     return New;                                                            
 }                                                                          // 1.1
 
-
-
-
-VICTIME* InsereVICTIME(VICTIME* pVi, int annee, int type, int genre, int anneeNe, int gravite) {         // 1.2 Fonctions pour remplir liste chainée/AVL
-    if(pVi==NULL) return creerVICTIME(annee,type,genre,anneeNe,gravite);
-    VICTIME* pCourant = pVi;
-
-    while(pCourant->suivant!=NULL) pCourant = pCourant->suivant;
-    pCourant->suivant = creerVICTIME(annee,type,genre,anneeNe,gravite);
-
-    return pVi;
-}
-
-VEHICULE* InsereVEHICULE(VEHICULE* pVe, int vehicule_id, int ttype, VICTIME* tete_vic) {
-    if(pVe==NULL) return creerVEHICULE(vehicule_id, ttype, tete_vic);
-    VEHICULE* pCourant = pVe;
-
-    while(pCourant->suivant!=NULL) pCourant = pCourant->suivant;
-    pCourant->suivant = creerVEHICULE(vehicule_id, ttype, tete_vic);
-
-    return pVe;
-}
-
-CRASH* InsereCRASH(CRASH* pC, long long cle, VEHICULE* tete_vec, int* h) {
-	if(pC==NULL) {
-		*h = 1;
-		return creerCRASH(cle, tete_vec);
-	}
-
-	if(cle < pC->cle) {
-		return pC->fg = InsereCRASH(pC->fg,cle,tete_vec,h);
-		*h = -(*h);
-	}
-	else return pC->fd = InsereCRASH(pC->fd,cle,tete_vec,h);
-
-	if(h!=0) {
-		pC->equilibre = pC->equilibre + *h;
-		pC = equilibrerAVL(pC);
-		if(pC->equilibre==0)*h = 0;
-		else *h = 1;
-	}
-
-	return pC;
-}
 int max(int x,int y) {
 	if(x>y) return x;
 	return y;
@@ -137,7 +93,51 @@ CRASH* equilibrerAVL(CRASH* pA) {
 		return doubleRotationDroite(pA);
 	}
 	return pA;
-}                                                                       // 1.2
+}
+
+
+VICTIME* InsereVICTIME(VICTIME* pVi, int annee, int type, int genre, int anneeNe, int gravite) {         // 1.2 Fonctions pour remplir liste chainée/AVL
+    if(pVi==NULL) return creerVICTIME(annee,type,genre,anneeNe,gravite);
+    VICTIME* pCourant = pVi;
+
+    while(pCourant->suivant!=NULL) pCourant = pCourant->suivant;
+    pCourant->suivant = creerVICTIME(annee,type,genre,anneeNe,gravite);
+
+    return pVi;
+}
+
+VEHICULE* InsereVEHICULE(VEHICULE* pVe, int vehicule_id, int ttype, VICTIME* tete_vic) {
+    if(pVe==NULL) return creerVEHICULE(vehicule_id, ttype, tete_vic);
+    VEHICULE* pCourant = pVe;
+
+    while(pCourant->suivant!=NULL) pCourant = pCourant->suivant;
+    pCourant->suivant = creerVEHICULE(vehicule_id, ttype, tete_vic);
+
+    return pVe;
+}
+
+CRASH* InsereCRASH(CRASH* pC, long long cle, VEHICULE* tete_vec, int* h) {
+	if(pC==NULL) {
+		*h = 1;
+		return creerCRASH(cle, tete_vec);
+	}
+
+	if(cle < pC->cle) {
+		return pC->fg = InsereCRASH(pC->fg,cle,tete_vec,h);
+		*h = -(*h);
+	}
+	else return pC->fd = InsereCRASH(pC->fd,cle,tete_vec,h);
+
+	if(h!=0) {
+		pC->equilibre = pC->equilibre + *h;
+		pC = equilibrerAVL(pC);
+		if(pC->equilibre==0)*h = 0;
+		else *h = 1;
+	}
+
+	return pC;
+}
+                                                                       // 1.2
 
 
 
@@ -155,7 +155,7 @@ CRASH* rechercheCRASH(CRASH* pA, long long cle){
 VEHICULE* rechercheVEHICULE(VEHICULE* pV, int vec_id){
     VEHICULE* courant = pV;
     while(courant!=NULL){
-        if(courant->vec_id != vec_id) courant = courant->suivant;
+        if(courant->vehicule_id != vec_id) courant = courant->suivant;
         else return courant;        
     }
     return NULL;
