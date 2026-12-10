@@ -114,7 +114,7 @@ pArbre insererAVL(pArbre pA, int e, int* h) {
 
 	return pA;
 }
-pArbre suppMin(pArbe pA, int* h, int* min){
+pArbre suppMin(pArbre pA, int* h, int* min){
     if(pA->fg==NULL){
         pArbre temp = pA;
         *min = pA->n;
@@ -139,7 +139,7 @@ pArbre suppMin(pArbe pA, int* h, int* min){
 pArbre suppAVL(pArbre pA, int e, int* h) {
 	if(pA==NULL){
 	    *h = 0;
-	    return a;
+	    return pA;
 	}
 
 	if(e < pA->n){ 
@@ -152,13 +152,13 @@ pArbre suppAVL(pArbre pA, int e, int* h) {
 		if(pA->fg==NULL) {
 			pArbre temp = pA->fd;
 			free(pA);
-			*h = -1
+			*h = -1;
 			return temp;
 		}
         else if(pA->fd==NULL){
             pArbre temp = pA->fg;
             free(pA);
-            *h = -1
+            *h = -1;
             return temp;
         }
         pA->fd = suppMin(pA->fd, h, &(pA->n));
@@ -169,7 +169,7 @@ pArbre suppAVL(pArbre pA, int e, int* h) {
         if(pA->equilibre==0) *h=0;
         else *h=1;
     }
-	return pA
+	return pA;
 }
 void traiter(pArbre pA) {
 	if(pA==NULL) return;
