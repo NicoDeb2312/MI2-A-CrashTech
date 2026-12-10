@@ -13,7 +13,7 @@ char* fileName(char* arg){
 }
 
 int main(int argc, char *argv[]) {
-    terminalSize(30, 120);
+    tailleTerminal(30, 120);
     if(argc != 3){
         printf(RED "Erreur : nombre incorrect d'arguments !\n" RESET);
         exit(1);
@@ -44,7 +44,7 @@ int main(int argc, char *argv[]) {
         return 0;
     }
     free(filename);
-    clearTerminal();
+    effacerTerminal();
     printf("Fin du programme : %s\n", argv[1]);
     return 0;
 }

@@ -29,6 +29,6 @@
 #define BOLD "\033[1m"
 #define BLINK "\033[6m"
 
-#define HIDECURSOR "\033[?25l"
-#define SHOWCURSOR "\033[?25h"
+#define CACHERCURSEUR "\033[?25l"
+#define AFFICHERCURSEUR "\033[?25h"
 #define BLINKCURSOR "\033[5 q"

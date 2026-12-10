@@ -1,5 +1,5 @@
-void clearTerminal();
-void terminalSize(int h, int l);
+void effacerTerminal();
+void tailleTerminal(int h, int l);
 void clearBuffer();
 void waitEnter();
 int printTitle();

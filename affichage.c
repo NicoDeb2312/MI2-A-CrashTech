@@ -1,23 +1,23 @@
 #include "libraries.h"
 
-void clearTerminal() {
+void effacerTerminal() {
     printf("\033[2J\033[3J\033[H");
 }
 
-void terminalSize(int h, int l){
+void tailleTerminal(int h, int l){
     printf("\033[8;%d;%dt", h, l);
 }
 
-void cursorPosition(int x, int y){
+void positionCurseur(int x, int y){
     printf("\033[%d;%dH", y, x);
 }
 
-void hideCursor(){
-	printf(HIDECURSOR);
+void cacherCurseur(){
+	printf(CACHERCURSEUR);
 }
 
-void displayCursor(){
-	printf(SHOWCURSOR);
+void afficherCurseur(){
+	printf(AFFICHERCURSEUR);
 }
 
 // Clear the input
@@ -34,8 +34,8 @@ void waitEnter() {
 // Print the title of CRASHTECH
 int printTitle() {
 	printf(BOLD);
-	hideCursor();
-    clearTerminal();
+	cacherCurseur();
+    effacerTerminal();
 	FILE* file = NULL;
 	int c = EOF+1;
 	file = fopen(TITLE, "r");
@@ -50,7 +50,7 @@ int printTitle() {
 		#endif
 	};
 	printf(RESET);
-	displayCursor();
+	afficherCurseur();
 	fclose(file);
 	return 0;
 }
@@ -67,7 +67,7 @@ void printMenu(int error, int titreInvalide) {
 		printf("Veuillez entrer une année entre %d et %d ...\n" RED BOLD "│QUITTER│ avec \"exit\"\n" RESET "→ ", FIRST_YEAR, LAST_YEAR);
 		return;
 	}
-	hideCursor();
+	cacherCurseur();
     char ligne[80];
     int num = 0;
 	while(fgets(ligne, sizeof(ligne), file) != NULL){
@@ -89,14 +89,14 @@ void printMenu(int error, int titreInvalide) {
                 break;
         }
     }
-	titreInvalide ? cursorPosition(29,5) : cursorPosition(29,9);
-	displayCursor();
+	titreInvalide ? positionCurseur(29,5) : positionCurseur(29,9);
+	afficherCurseur();
 	fclose(file);
 }
 
 // Print the menu with the title of CRASHTECH
 void printMenuTitle(int error) {
-    clearTerminal();
+    effacerTerminal();
 	printf(BOLD);
 	FILE* file = NULL;
 	int c = EOF+1;
@@ -117,7 +117,7 @@ void printMenuTitle(int error) {
 }
 
 void printAnnee(int annee, int accidents, int sev0, int sev1, int sev2, int sev3, int sev4) {
-	clearTerminal();
+	effacerTerminal();
 	FILE* file = NULL;
 	int c = EOF+1;
 	file = fopen(ANNEE, "r");
