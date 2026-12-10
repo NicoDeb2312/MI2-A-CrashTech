@@ -1,0 +1,1 @@
+void AGE_DATA(char* name);
