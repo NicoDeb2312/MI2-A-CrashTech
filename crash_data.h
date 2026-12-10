@@ -1,1 +1,1 @@
-void CRASH_DATA(char* name);
+void CRASH_DATA(char* nom);

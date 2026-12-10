@@ -1,1 +1,1 @@
-int YEAR_DATA(char* name, int titreValide);
+int YEAR_DATA(char* nom, int titreValide);

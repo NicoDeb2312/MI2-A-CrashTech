@@ -1,49 +1,51 @@
-// Main file with the function which calls the other to start
-#include "libraries.h"
+// Fichier principal avec la fonction qui appelle le reste du programme pour commencer
+#include "bibliotheque.h"
 
-char* fileName(char* arg){
-    char* fileName = malloc(sizeof(char)*(strlen(arg)+strlen(PATH)+1));
-        if(fileName==NULL){
+// Récupère le chemin du fichier avec son nom
+char* nomFichier(char* arg){
+    char* nomFichier = malloc(sizeof(char)*(strlen(arg)+strlen(CHEMIN)+1));
+        if(nomFichier==NULL){
             printf("Erreur d'allocation ...\n");
             exit(2);
         }
-        strcpy(fileName, PATH);
-        strcat(fileName, arg);
-    return fileName;
+        strcpy(nomFichier, CHEMIN);
+        strcat(nomFichier, arg);
+    return nomFichier;
 }
 
+// Fonction principale avec arguments de la commande
 int main(int argc, char *argv[]) {
     tailleTerminal(30, 120);
     if(argc != 3){
-        printf(RED "Erreur : nombre incorrect d'arguments !\n" RESET);
+        printf(ROUGE "Erreur : nombre incorrect d'arguments !\n" REINITIALISER);
         exit(1);
     }
 
-	int titreInvalide = printTitle();
+	int titreInvalide = afficherTitre();
 
-    char* filename = fileName(argv[2]);
+    char* FichierNom = nomFichier(argv[2]);
     if(strcmp(argv[1], "YEAR_DATA") == 0){
-        if(YEAR_DATA(filename, titreInvalide)){
+        if(YEAR_DATA(FichierNom, titreInvalide)){
             printf("Fin du programme : %s\n", argv[1]);
             return 0;
         }
     }
-    /*
     else if(strcmp(argv[1], "AGE_DATA") == 0){
         printf("Lancement du programme : %s\n", argv[1]);
-        AGE_DATA(filename);
+        AGE_DATA(FichierNom);
     }
+    /*
     else if(strcmp(argv[1], "CRASH_DATA") == 0){
         printf("Lancement du programme : %s\n", argv[1]);
-        CRASH_DATA(filename);
+        CRASH_DATA(FichierNom);
     }
         */
     else{
         printf("Erreur : Commande inconnue !\n");
-        free(filename);
+        free(FichierNom);
         return 0;
     }
-    free(filename);
+    free(FichierNom);
     effacerTerminal();
     printf("Fin du programme : %s\n", argv[1]);
     return 0;

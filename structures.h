@@ -1,8 +1,9 @@
-typedef struct Year{
-    int year;
-    int nb_crash;
-    int severity[5]; 
-}Year;
+// Définition des structures
+typedef struct Annee{
+    int annee;
+    int nb_accidents;
+    int severite[5]; 
+}Annee;
 
 typedef struct InfoAge {
     float infos[11];

@@ -1,1 +1,1 @@
-void AGE_DATA(char* name);
+void AGE_DATA(char* nom);

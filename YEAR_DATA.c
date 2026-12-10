@@ -1,86 +1,89 @@
-#include "libraries.h"
+#include "bibliotheque.h"
 
-int stringToYear(char string[]){
-    int year = 0;
+// Transforme une chaine de caractère en année numérique (entier)
+int caractèresAnnée(char string[]){
+    int annee = 0;
     int n = 1;
     for(int i = 3; i>=0; i--){
         if(string[i]>='0' && string[i]<='9'){
-            year += (string[i]-'0')*n;
+            annee += (string[i]-'0')*n;
             n = n*10;
         }
         else return -1;
     }
-    return year;
+    return annee;
 }
 
-void remplir(Year tab[] , FILE* f){
+// Remplie le tableau des années entre 2005 et 2024
+void remplir(Annee tab[] , FILE* f){
     for(int i = 0; i<20;i++){
-        tab[i].year = FIRST_YEAR + i;
-        tab[i].nb_crash = 0;
+        tab[i].annee = PREMIERE_ANNEE + i;
+        tab[i].nb_accidents = 0;
         for(int j = 0; j<5; j++){
-            tab[i].severity[j] = 0;
+            tab[i].severite[j] = 0;
         }
     }
-    int year;
+    int annee;
     int id;
-    int severity;
+    int severite;
     char ligne[85];
     int num = 0;
     while(fgets(ligne, sizeof(ligne), f) != NULL){
         num++;
         if(num !=1){
-            if(sscanf(ligne, "%d;%d;%*d;%*d;%*d;%d;%*d;%*d;%*d", &year, &id, &severity)!=3){
+            if(sscanf(ligne, "%d;%d;%*d;%*d;%*d;%d;%*d;%*d;%*d", &annee, &id, &severite)!=3){
                 printf("Ligne %d non valide!\n", num);
             }
-            else if(year < FIRST_YEAR || year > LAST_YEAR){
-                printf("Année %d invalide !\n", year);
+            else if(annee < PREMIERE_ANNEE || annee > DERNIERE_ANNEE){
+                printf("Année %d invalide !\n", annee);
             }
             else{
-                if(id > tab[year - FIRST_YEAR].nb_crash){
-                    tab[year - FIRST_YEAR].nb_crash = id;
+                if(id > tab[annee - PREMIERE_ANNEE].nb_accidents){
+                    tab[annee - PREMIERE_ANNEE].nb_accidents = id;
                 }
 
-                if(severity >= 1 && severity <= 4){
-                    tab[year - FIRST_YEAR].severity[severity]++;
+                if(severite >= 1 && severite <= 4){
+                    tab[annee - PREMIERE_ANNEE].severite[severite]++;
                 }
                 else{
-                    tab[year - FIRST_YEAR].severity[0]++;
+                    tab[annee - PREMIERE_ANNEE].severite[0]++;
                 }
             }
         }
     }
 }
 
-int YEAR_DATA(char* name, int titreInvalide){
+// Fonction principale du mode YEAR_DATA
+int YEAR_DATA(char* nom, int titreInvalide){
     FILE* f;
-    f = fopen(name, "r");
+    f = fopen(nom, "r");
     if(f == NULL){
-        printf(RED "Erreur : fichier %s introuvable !\n" RESET, name);
+        printf(ROUGE "Erreur : fichier %s introuvable !\n" REINITIALISER, nom);
         return 1;
     }
-    printf(BLINKCURSOR);
-    printMenu(0, titreInvalide);
-    Year tab[20];
+    printf(CURSEURCLIGNOTANT);
+    afficherMenu(0, titreInvalide);
+    Annee tab[20];
     remplir(tab, f);
     char rep[10];
-    int verif, year = 0;
+    int verif, annee = 0;
     while(1){
         do {
             verif = scanf("%9s", rep);
-            clearBuffer();
+            viderBuffer();
             if (verif != 1 || *rep == '\0' || strlen(rep)!= 4) {
-                year = 0;
-                printMenuTitle(1);
+                annee = 0;
+                afficherMenuTitre(1);
             }
             else if(strcmp(rep, "exit") == 0){
                 return 0;
             }
-            else if((year = stringToYear(rep))< FIRST_YEAR || year > LAST_YEAR){
-                printMenuTitle(1);
+            else if((annee = caractèresAnnée(rep))< PREMIERE_ANNEE || annee > DERNIERE_ANNEE){
+                afficherMenuTitre(1);
             }
-        } while (verif != 1 || year < FIRST_YEAR || year > LAST_YEAR);
-        printAnnee(year, tab[year - FIRST_YEAR].nb_crash, tab[year - FIRST_YEAR].severity[0], tab[year - FIRST_YEAR].severity[1], tab[year - FIRST_YEAR].severity[2], tab[year - FIRST_YEAR].severity[3], tab[year - FIRST_YEAR].severity[4]);
-        waitEnter();
-        printMenuTitle(0);
+        } while (verif != 1 || annee < PREMIERE_ANNEE || annee > DERNIERE_ANNEE);
+        afficherAnnee(annee, tab[annee - PREMIERE_ANNEE].nb_accidents, tab[annee - PREMIERE_ANNEE].severite[0], tab[annee - PREMIERE_ANNEE].severite[1], tab[annee - PREMIERE_ANNEE].severite[2], tab[annee - PREMIERE_ANNEE].severite[3], tab[annee - PREMIERE_ANNEE].severite[4]);
+        attendreRetour();
+        afficherMenuTitre(0);
     }
 }
