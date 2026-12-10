@@ -13,17 +13,22 @@ char* fileName(char* arg){
 }
 
 int main(int argc, char *argv[]) {
-   
+    terminalSize(30, 120);
     if(argc != 3){
-        printf("Erreur : nombre incorrect d'arguments !\n");
+        printf(RED "Erreur : nombre incorrect d'arguments !\n" RESET);
         exit(1);
     }
-    printf("Bienvenue dans le programme CRASHTECH !\n");
+
+	int titreInvalide = printTitle();
+
     char* filename = fileName(argv[2]);
     if(strcmp(argv[1], "YEAR_DATA") == 0){
-        printf("Lancement du programme : %s\n", argv[1]);
-        YEAR_DATA(filename);
+        if(YEAR_DATA(filename, titreInvalide)){
+            printf("Fin du programme : %s\n", argv[1]);
+            return 0;
+        }
     }
+    /*
     else if(strcmp(argv[1], "AGE_DATA") == 0){
         printf("Lancement du programme : %s\n", argv[1]);
         AGE_DATA(filename);
@@ -32,12 +37,14 @@ int main(int argc, char *argv[]) {
         printf("Lancement du programme : %s\n", argv[1]);
         CRASH_DATA(filename);
     }
+        */
     else{
         printf("Erreur : Commande inconnue !\n");
         free(filename);
         return 0;
     }
     free(filename);
+    clearTerminal();
     printf("Fin du programme : %s\n", argv[1]);
     return 0;
 }

@@ -1,7 +1,7 @@
 typedef struct Year{
     int year;
     int nb_crash;
-    int severity[4]; 
+    int severity[5]; 
 }Year;
 
 typedef struct InfoAge {
