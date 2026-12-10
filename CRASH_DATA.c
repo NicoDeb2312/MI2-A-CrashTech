@@ -56,7 +56,7 @@ VEHICULE* InsereVEHICULE(VEHICULE* pVe, int vehicule_id, int ttype, VICTIME* tet
     return pVe;
 }
 
-CRASH* InsereCRASH(CRASH* pC, int cle, VEHICULE* tete_vec, int* h) {
+CRASH* InsereCRASH(CRASH* pC, long long cle, VEHICULE* tete_vec, int* h) {
 	if(pC==NULL) {
 		*h = 1;
 		return creerCRASH(cle, tete_vec);
@@ -81,7 +81,7 @@ CRASH* InsereCRASH(CRASH* pC, int cle, VEHICULE* tete_vec, int* h) {
 
 
 
-CRASH* rechercheCRASH(CRASH* pA, int cle){
+CRASH* rechercheCRASH(CRASH* pA, long long cle){
     CRASH* courant = pA;
     while(courant!=NULL){
         if(courant->cle > cle) courant = courant->fg;
@@ -165,7 +165,7 @@ CRASH* CRASHAVL2(FILE* f){
         if(pV==NULL) pA->tete_vec = InsereVEHICULE(pA->tete_vec, vec_id, ttype ,NULL);
         pV = rechercheVEHICULE(pA->tete_vec, vec_id);
 
-        pV->tete_vic = InsereVICTIME(pV->tete_vic, annee, type, genre, gravite, anneeNe);   
+        pV->tete_vic = InsereVICTIME(pV->tete_vic, annee, type, genre, anneeNe, gravite);   
         
     }
     return pC;   
@@ -187,6 +187,7 @@ void CRASH_DATA(char* name){
     scanf("%lld", &cle);
 
     CRASH* pA = rechercheCRASH(C, cle);
+    if(pA == NULL) printf("Aucun accident ne correspond a votre recherche");
     afficherVEHICULES(pA);
 
     VEHICULE* pV = pA->tete_vec;
