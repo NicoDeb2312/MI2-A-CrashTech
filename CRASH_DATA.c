@@ -3,7 +3,7 @@
                                                                             // 1. Fonctions utilitaires
 VICTIME* creerVICTIME(int annee, int type, int genre, int anneeNe, int gravite){           // 1.1 Fonctions initialisatrices (age/birthyear a regler)
     VICTIME* New = malloc(sizeof(VICTIME));
-    if(New = NULL) exit(1);
+    if(New == NULL) exit(1);
     New->type = type;
     New->genre = genre;
     New->age = annee-anneeNe;
@@ -12,9 +12,9 @@ VICTIME* creerVICTIME(int annee, int type, int genre, int anneeNe, int gravite){
     return New;
 }
 
-VEHICULE* creerVEHICULE(int vehicle_id, int purpose, VICTIME* tete_vic){
+VEHICULE* creerVEHICULE(int vehicle_id, int ttype, VICTIME* tete_vic){
     VEHICULE* New = malloc(sizeof(VEHICULE));
-    if(New = NULL) exit(2);
+    if(New == NULL) exit(2);
     New->vehicle_id = vehicle_id;
     New->ttype = ttype;
     New->tete_vic = tete_vic;
@@ -24,7 +24,7 @@ VEHICULE* creerVEHICULE(int vehicle_id, int purpose, VICTIME* tete_vic){
 
 CRASH* creerCRASH(int cle, VEHICULE* tete_vec){
     CRASH* New = malloc(sizeof(CRASH));
-    if(New = NULL) exit(3);
+    if(New == NULL) exit(3);
     New->cle = cle;
     New->equilibre = 0;
     New->tete_vec = tete_vec;
@@ -63,10 +63,10 @@ CRASH* InsereCRASH(CRASH* pC, int cle, VEHICULE* tete_vec, int* h) {
 	}
 
 	if(cle < pC->cle) {
-		return pC->fg = insereCRASH(pA->fg,cle,tete_vec,h);
+		return pC->fg = InsereCRASH(pA->fg,cle,tete_vec,h);
 		*h = -(*h);
 	}
-	else return pC->fd = insereCRASH(pA->fd,cle,tete_vec,h);
+	else return pC->fd = InsereCRASH(pA->fd,cle,tete_vec,h);
 
 	if(h!=0) {
 		pC->equilibre = pC->equilibre + *h;
@@ -86,7 +86,7 @@ CRASH* rechercheCRASH(CRASH* pA, int cle){
     while(courant!=NULL){
         if(courant->cle > cle) courant = courant->fg;
         if(courant->cle < cle) courant = courant->fd;
-        else return pA;
+        else return courant;
     }
     return NULL;
 }
@@ -95,7 +95,7 @@ VEHICULE* rechercheVEHICULE(VEHICULE* pV, int vec_id){
     VEHICULE* courant = pV;
     while(courant!=NULL){
         if(courant->vec_id != vec_id) courant = courant->suivant;
-        else return pV;        
+        else return courant;        
     }
     return NULL;
 }
@@ -124,17 +124,17 @@ void afficherVEHICULES(CRASH* pC){
     VEHICULE* pVcourant = pC->tete_vec;
     printf("Voici la liste des véhicules impliqués\n");
     while(pVCourant!=NULL){
-        printf("ID du véhicule :%d, Type de trajet:%d\n", pVcourant->vec_id, ttypeEcrit(pVCourant->ttype));
+        printf("ID du véhicule :%d, Type de trajet:%s\n", pVcourant->vec_id, ttypeEcrit(pVCourant->ttype));
         pVCourant = pVCourant->suivant;
     }
 }
 void afficherVICTIMES(VEHICULE* pVe){
-    if(pC==NULL) return;
+    if(pVe==NULL) return;
     VICTIME* pViCourant = pVe->tete_vic;
     printf("Voici la liste des victimes impliqués avec le véhicule %d\n", pVe->vec_id);
     while(pViCourant!=NULL){
-        printf("Genre :%d, Age :%d, Gravite de la blessure :%d\n", genreEcrit(pViCourant->genre), pViCourant->age, graviteEcrit(pViCourant->gravite));
-        pVCourant = pVCourant->suivant;
+        printf("Genre :%s, Age :%d, Gravite de la blessure :%s\n", genreEcrit(pViCourant->genre), pViCourant->age, graviteEcrit(pViCourant->gravite));
+        pViCourant = pViCourant->suivant;
     }
 }
 
@@ -155,6 +155,7 @@ CRASH* CRASHAVL2(FILE* f){
         sscanf(ligne, "%lld;%d;%d;%*d;%d;%d;%d;%d;%d", &annee, &col_id, &vec_id, &type, &gravite, &genre, &anneeNe, &ttype);
         annee *= 100000000;
         cle = annee + col_id;
+        annee /= 100000000;
         
         CRASH* pA = rechercheCRASH(pC, cle);
         if(pA==NULL) pC = InsereCRASH(pC, cle, NULL, &h);
@@ -190,9 +191,10 @@ void CRASH_DATA(char* name){
 
     VEHICULE* pV = pA->tete_vec;
     while(pV!=NULL){
-        afficherVICTIMES(pV->tete_vic);
+        afficherVICTIMES(pV);
         pV = pV->suivant;
     }
+    fclose(f);
 }
 
 
