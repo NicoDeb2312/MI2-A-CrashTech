@@ -62,10 +62,10 @@ CRASH* InsereCRASH(CRASH* pC, long long cle, VEHICULE* tete_vec, int* h) {
 	}
 
 	if(cle < pC->cle) {
-		return pC->fg = InsereCRASH(pA->fg,cle,tete_vec,h);
+		return pC->fg = InsereCRASH(pC->fg,cle,tete_vec,h);
 		*h = -(*h);
 	}
-	else return pC->fd = InsereCRASH(pA->fd,cle,tete_vec,h);
+	else return pC->fd = InsereCRASH(pC->fd,cle,tete_vec,h);
 
 	if(h!=0) {
 		pC->equilibre = pC->equilibre + *h;
@@ -168,8 +168,8 @@ char* genreEcrit(int genre){
 char* graviteEcrit(int gravite){
     if(gravite==1) return "indemne";
     else if(gravite==2) return "tué";
-    else if(gravite==3) return "blessé gravement"
-    else return "blessé légerement"
+    else if(gravite==3) return "blessé gravement";
+    else return "blessé légerement";
 }
 char* ttypeEcrit(int ttype){
     if(ttype== -1 || ttype==0) return "non renseigné";
