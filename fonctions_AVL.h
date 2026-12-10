@@ -118,10 +118,10 @@ pArbre suppMin(pArbre pA, int* h, int* min){
     if(pA->fg==NULL){
         pArbre temp = pA;
         *min = pA->n;
-        A = A->n;
+        pA = pA->fd;
         free(temp);
-        *h = -1
-        return A;
+        *h = -1;
+        return pA;
     }
     
     pA->fg  =suppMin(pA->fg, h, min);
