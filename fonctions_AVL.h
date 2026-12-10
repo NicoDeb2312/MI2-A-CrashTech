@@ -1,13 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
-
-typedef struct CRASH{
-    long long cle;
-    int equilibre;
-    VEHICULE* tete_vec;
-    struct CRASH* fg;
-    struct CRASH* fd;
-}CRASH;
+#include "bibliotheque.h"
 
 
 int max(int x,int y) {
