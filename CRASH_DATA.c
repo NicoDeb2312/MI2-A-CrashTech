@@ -1,5 +1,4 @@
 #include "bibliotheque.h"
-#include "fonctions_AVL.h"
                                                                             // 1. Fonctions utilitaires
 VICTIME* creerVICTIME(int annee, int type, int genre, int anneeNe, int gravite){           // 1.1 Fonctions initialisatrices (age/birthyear a regler)
     VICTIME* New = malloc(sizeof(VICTIME));
@@ -15,7 +14,7 @@ VICTIME* creerVICTIME(int annee, int type, int genre, int anneeNe, int gravite){
 VEHICULE* creerVEHICULE(int vehicle_id, int ttype, VICTIME* tete_vic){
     VEHICULE* New = malloc(sizeof(VEHICULE));
     if(New == NULL) exit(2);
-    New->vehicle_id = vehicle_id;
+    New->vehicule_id = vehicle_id;
     New->ttype = ttype;
     New->tete_vic = tete_vic;
     New->suivant = NULL;
@@ -76,6 +75,68 @@ CRASH* InsereCRASH(CRASH* pC, long long cle, VEHICULE* tete_vec, int* h) {
 	}
 
 	return pC;
+}
+int max(int x,int y) {
+	if(x>y) return x;
+	return y;
+}
+int min(int x,int y) {
+	if(x<y) return x;
+	return y;
+}
+CRASH* rotationGauche(CRASH* pA) {
+	if(pA==NULL) return NULL;
+	CRASH* pivot = pA->fd;
+	pA->fd = pivot->fg;
+	pivot->fg = pA;
+
+	int eq_pA = pA->equilibre;
+	int eq_pivot = pivot->equilibre;
+
+	pA->equilibre = pA->equilibre - max(eq_pivot,0) - 1;
+	pivot->equilibre = min(min(eq_pA - 2,eq_pA + eq_pivot - 2),eq_pivot - 1 );
+
+	pA = pivot;
+	return pA;
+}
+
+CRASH* rotationDroite(CRASH* pA) {
+	if(pA==NULL) return NULL;
+	CRASH* pivot = pA->fg;
+	pA->fg = pivot->fd;
+	pivot->fd = pA;
+
+	int eq_pA = pA->equilibre;
+	int eq_pivot = pivot->equilibre;
+
+	pA->equilibre = pA->equilibre - min(eq_pivot,0) + 1;
+	pivot->equilibre = max(max(eq_pA + 2,eq_pA + eq_pivot + 2),eq_pivot + 1 );
+	pA = pivot;
+	return pA;
+}
+
+CRASH* doubleRotationGauche(CRASH* pA) {
+	if(pA==NULL) return NULL;
+	pA = rotationDroite(pA);
+	return rotationGauche(pA);
+}
+CRASH* doubleRotationDroite(CRASH* pA) {
+	if(pA==NULL) return NULL;
+	pA = rotationGauche(pA);
+	return rotationDroite(pA);
+}
+CRASH* equilibrerAVL(CRASH* pA) {
+	if(pA==NULL) return NULL;
+
+	if(pA->equilibre >=2) {
+		if(pA->fd->equilibre>=0) return rotationGauche(pA);
+		return doubleRotationGauche(pA);
+	}
+	if(pA->equilibre <= -2) {
+		if(pA->fg->equilibre<=0) return rotationDroite(pA);
+		return doubleRotationDroite(pA);
+	}
+	return pA;
 }                                                                       // 1.2
 
 
