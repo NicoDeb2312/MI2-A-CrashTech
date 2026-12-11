@@ -246,7 +246,7 @@ void CRASH_DATA(char* name){
     CRASH* C = CRASHAVL2(f);
     printf("Quelle est l'année et l'ID de l'accident? (écrire sans espaces)\n");
     scanf("%lld", &cle);
-
+    viderBuffer();
     CRASH* pA = rechercheCRASH(C, cle);
     if(pA == NULL) {
         printf("Aucun accident ne correspond a votre recherche\n");
@@ -261,6 +261,7 @@ void CRASH_DATA(char* name){
         pV = pV->suivant;
     }
     fclose(f);
+    attendreRetour();
 }
 
 
