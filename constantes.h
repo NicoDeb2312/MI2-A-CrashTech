@@ -6,6 +6,19 @@
 #define MENU "Affichage/menu.txt"
 #define ANNEE "Affichage/affichageAnnee.txt"
 
+// Constantes AGE_DATA
+#define PIETONS 0 
+#define PASSAGERS 1 
+#define CONDUCTEURS 2 
+#define HOMMES 3 
+#define FEMMES 4
+#define PIETONS_HOMMES 5 
+#define PIETONS_FEMMES 6 
+#define PASSAGERS_HOMMES 7 
+#define PASSAGERS_FEMMES 8 
+#define CONDUCTEURS_HOMMES 9 
+#define CONDUCTEURS_FEMMES 10
+
 // Couleur utilisée pour le style et la lisibilité des données
 #define NOIR "\033[30m"
 #define ROUGE "\033[31m"

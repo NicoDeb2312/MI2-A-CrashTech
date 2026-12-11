@@ -269,13 +269,6 @@ void CRASH_DATA(char* name){
         pV = pV->suivant;
     }
     fclose(f);
+    printf("Appuyer sur │ENTRER│ pour quitter ...\n");
     attendreRetour();
 }
-
-
-
-
-
-
-
-
