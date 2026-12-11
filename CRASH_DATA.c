@@ -249,7 +249,8 @@ void CRASH_DATA(char* name){
 
     CRASH* pA = rechercheCRASH(C, cle);
     if(pA == NULL) {
-        printf("Aucun accident ne correspond a votre recherche");
+        printf("Aucun accident ne correspond a votre recherche\n");
+        fclose(f);
         return;
     }
     afficherVEHICULES(pA);
