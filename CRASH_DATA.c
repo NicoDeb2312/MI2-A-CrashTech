@@ -1,11 +1,12 @@
 #include "bibliotheque.h"
-                                                                            // 1. Fonctions utilitaires
+                                                                          // 1. Fonctions utilitaires
 VICTIME* creerVICTIME(int annee, int type, int genre, int anneeNe, int gravite){           // 1.1 Fonctions initialisatrices (age/birthyear a regler)
     VICTIME* New = malloc(sizeof(VICTIME));
     if(New == NULL) exit(1);
     New->type = type;
     New->genre = genre;
-    New->age = annee-anneeNe;
+    if(anneeNe>annee) New->age = -1;
+    else New->age = annee-anneeNe;
     New->gravite = gravite;
     New->suivant = NULL;
     return New;
@@ -95,52 +96,56 @@ CRASH* equilibrerAVL(CRASH* pA) {
 	return pA;
 }
 
-
 VICTIME* InsereVICTIME(VICTIME* pVi, int annee, int type, int genre, int anneeNe, int gravite) {         // 1.2 Fonctions pour remplir liste chainée/AVL
-    if(pVi==NULL) return creerVICTIME(annee,type,genre,anneeNe,gravite);
-    VICTIME* pCourant = pVi;
-
-    while(pCourant->suivant!=NULL) pCourant = pCourant->suivant;
-    pCourant->suivant = creerVICTIME(annee,type,genre,anneeNe,gravite);
-
-    return pVi;
+    VICTIME* head = creerVICTIME(annee,type,genre,anneeNe,gravite);
+    head->suivant = pVi;
+    return head;
 }
 
 VEHICULE* InsereVEHICULE(VEHICULE* pVe, int vehicule_id, int ttype, VICTIME* tete_vic) {
-    if(pVe==NULL) return creerVEHICULE(vehicule_id, ttype, tete_vic);
     VEHICULE* pCourant = pVe;
-
-    while(pCourant->suivant!=NULL) pCourant = pCourant->suivant;
-    pCourant->suivant = creerVEHICULE(vehicule_id, ttype, tete_vic);
-
+    if(pVe==NULL || pVe->vehicule_id >= vehicule_id){
+        pVe = creerVEHICULE(vehicule_id, ttype, tete_vic);
+        pVe->suivant = pCourant;
+    }
+    else{
+        VEHICULE* pPrecedent = NULL;
+        while(pCourant!=NULL && pCourant->vehicule_id < vehicule_id){
+            pPrecedent = pCourant;
+            pCourant = pCourant->suivant;
+        }
+        pPrecedent->suivant = creerVEHICULE(vehicule_id, ttype, tete_vic);
+        pPrecedent->suivant->suivant = pCourant;
+    }
     return pVe;
 }
 
-CRASH* InsereCRASH(CRASH* pC, long long cle, VEHICULE* tete_vec, int* h) {
+CRASH* InsereCRASH(CRASH* pC, long long cle, VEHICULE* tete_vec, int* h, CRASH** accident) {
 	if(pC==NULL) {
 		*h = 1;
-		return creerCRASH(cle, tete_vec);
+        *accident = creerCRASH(cle, tete_vec);
+		return *accident;
 	}
 
 	if(cle < pC->cle) {
-		pC->fg = InsereCRASH(pC->fg,cle,tete_vec,h);
+		pC->fg = InsereCRASH(pC->fg,cle,tete_vec,h, accident);
 		*h = -(*h);
 	}
-	else pC->fd = InsereCRASH(pC->fd,cle,tete_vec,h);
-
-	if(h!=0) {
+	else if(cle > pC->cle) pC->fd = InsereCRASH(pC->fd,cle,tete_vec,h, accident);
+    else{
+        *h = 0;
+        *accident = pC;
+        return pC;
+    }
+	if(*h!=0) {
 		pC->equilibre = pC->equilibre + *h;
 		pC = equilibrerAVL(pC);
-		if(pC->equilibre==0)*h = 0;
+		if(pC->equilibre==0) *h = 0;
 		else *h = 1;
 	}
 
 	return pC;
 }
-                                                                       // 1.2
-
-
-
 
 CRASH* rechercheCRASH(CRASH* pA, long long cle){
     CRASH* courant = pA;
@@ -210,65 +215,114 @@ CRASH* CRASHAVL2(FILE* f){
         printf("Erreur : fichier introuvable\n");
         return NULL;
     }
+    CRASH* pA = NULL;
     while(fgets(ligne, 128, f) != NULL){
         num++;
         if(num == 1) continue;
-        sscanf(ligne, "%lld;%d;%d;%*d;%d;%d;%d;%d;%d", &annee, &col_id, &vec_id, &type, &gravite, &genre, &anneeNe, &ttype);
-        annee *= 100000000;
-        cle = annee + col_id;
-        annee /= 100000000;
-        
-        CRASH* pA = rechercheCRASH(pC, cle);
-        if(pA==NULL) pC = InsereCRASH(pC, cle, NULL, &h);
-        pA = rechercheCRASH(pC, cle);
+        if(sscanf(ligne, "%lld;%d;%d;%*d;%d;%d;%d;%d;%d", &annee, &col_id, &vec_id, &type, &gravite, &genre, &anneeNe, &ttype) != 8){
+            printf(ROUGE "Ligne %d non valide!\n" REINITIALISER, num);
+        }
+        else{
+        cle = (annee * 100000000) + col_id;
+        pC = InsereCRASH(pC, cle, NULL, &h, &pA);
 
         VEHICULE* pV = rechercheVEHICULE(pA->tete_vec, vec_id);
-        if(pV==NULL) pA->tete_vec = InsereVEHICULE(pA->tete_vec, vec_id, ttype ,NULL);
+        if(pV==NULL) pA->tete_vec = InsereVEHICULE(pA->tete_vec, vec_id, ttype, NULL);
         pV = rechercheVEHICULE(pA->tete_vec, vec_id);
-
-        pV->tete_vic = InsereVICTIME(pV->tete_vic, annee, type, genre, anneeNe, gravite);   
-        
+        if(ttype > 0 && pV->ttype <= 0) pV->ttype = ttype;
+        pV->tete_vic = InsereVICTIME(pV->tete_vic, annee, type, genre, anneeNe, gravite);
+        } 
     }
     return pC;   
 }
 
+void libererListeVictime(VICTIME* victime){
 
+    VICTIME* temp;
 
-
-void CRASH_DATA(char* name){
-    FILE* f;
-    long long cle=0, annee = 0;
-    int col_id =0;
-    f = fopen(name, "r");
-    if(f == NULL){
-        printf("Erreur : fichier introuvable\n");
-        return;
+    while(victime != NULL){
+        temp = victime;
+        victime = victime->suivant;
+        free(temp);
     }
+}
+
+void libererListeVehicule(VEHICULE* vehicule){
+
+    VEHICULE* temp;
+
+    while(vehicule != NULL){
+        temp = vehicule;
+        libererListeVictime(vehicule->tete_vic);
+        vehicule = vehicule->suivant;
+        free(temp);
+    }
+}
+
+void libererCRASH(CRASH* pC) {
+    if(pC == NULL) return;
+    // Libération du sous-arbre gauche
+    libererCRASH(pC->fg);
+    // Libération du sous-arbre droit
+    libererCRASH(pC->fd);
+    // Libération des véhicules de l'accident
+    libererListeVehicule(pC->tete_vec);
+    // Libération du noeud de l'AVL
+    free(pC);
+}
+
+void CRASH_DATA(FILE* f){
+    long long cle = 0;
+    int col_id = 0;
+    printf("Veuillez entrer une année entre %d et %d ou \"exit\" pour quitter ...\n", PREMIERE_ANNEE, DERNIERE_ANNEE);
     CRASH* C = CRASHAVL2(f);
-    printf("Quelle est l'année de l'accident?\n");
-    scanf("%lld", &annee);
-    viderBuffer();
-    printf("Quelle est l'ID de l'accident?\n");
-    scanf("%d", &col_id);
-    annee *= 100000000;
-    cle = annee + col_id;
-    annee /= 100000000;
-    viderBuffer();
-    CRASH* pA = rechercheCRASH(C, cle);
-    if(pA == NULL) {
-        printf("Aucun accident ne correspond a votre recherche\n");
-        fclose(f);
-        return;
-    }
-    afficherVEHICULES(pA);
-    printf("\n");
+    CRASH* pA = NULL;
+    int verif = 0;
+    char rep[10];
+    int annee;
+    while(1){
+        do {
+            verif = scanf("%9s", rep);
+            viderBuffer();
+            if (verif != 1 || *rep == '\0' || strlen(rep)!= 4) {
+                annee = 0;
+                printf(ROUGE "Cette année n'est pas valide !\n" REINITIALISER);
+                printf("Veuillez entrer une année entre %d et %d ou \"exit\" pour quitter ...\n", PREMIERE_ANNEE, DERNIERE_ANNEE);
+            }
+            else if(strcmp(rep, "exit") == 0){
+                libererCRASH(C);
+                return;
+            }
+            else if((annee = caractèresAnnée(rep))< PREMIERE_ANNEE || annee > DERNIERE_ANNEE){
+                printf(ROUGE "Cette année n'est pas valide !\n" REINITIALISER);
+                printf("Veuillez entrer une année entre %d et %d ou \"exit\" pour quitter ...\n", PREMIERE_ANNEE, DERNIERE_ANNEE);
+            }
+        } while (verif != 1 || annee < PREMIERE_ANNEE || annee > DERNIERE_ANNEE);
+        do{
+            printf("Veuillez entrer un ID d'accident en %d ...\n", annee);
+            verif = scanf("%d", &col_id);
+            viderBuffer();
+            if (verif != 1 || col_id < 0) {
+                printf(ROUGE "Cet ID n'est pas valide !\n" REINITIALISER);
+            }
+            else{
+                long long anneeLong = 0;
+                cle = ((anneeLong + annee) * 100000000) + col_id;
+                pA = rechercheCRASH(C, cle);
+                if(pA == NULL) {
+                    col_id = -1;
+                    printf(ROUGE "Aucun accident ne correspond à votre recherche ! ID invalide !\n" REINITIALISER);
+                }
+            }
+        }while(verif != 1 || col_id < 0);
+        afficherVEHICULES(pA);
+        printf("\n");
 
-    VEHICULE* pV = pA->tete_vec;
-    while(pV!=NULL){
-        afficherVICTIMES(pV);
-        pV = pV->suivant;
+        VEHICULE* pV = pA->tete_vec;
+        while(pV!=NULL){
+            afficherVICTIMES(pV);
+            pV = pV->suivant;
+        }
+        printf("\nVeuillez entrer une année entre %d et %d ou \"exit\" pour quitter ...\n", PREMIERE_ANNEE, DERNIERE_ANNEE);
     }
-    fclose(f);
-    printf("Appuyer sur │ENTRER│ pour quitter ...\n");
-    attendreRetour();
 }

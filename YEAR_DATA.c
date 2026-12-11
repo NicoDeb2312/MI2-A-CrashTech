@@ -32,10 +32,10 @@ void remplir(Annee tab[] , FILE* f){
         num++;
         if(num !=1){
             if(sscanf(ligne, "%d;%d;%*d;%*d;%*d;%d;%*d;%*d;%*d", &annee, &id, &severite)!=3){
-                printf("Ligne %d non valide!\n", num);
+                printf(ROUGE "Ligne %d non valide!\n" REINITIALISER, num);
             }
             else if(annee < PREMIERE_ANNEE || annee > DERNIERE_ANNEE){
-                printf("Année %d invalide !\n", annee);
+                printf(ROUGE "Année %d invalide !\n" REINITIALISER, annee);
             }
             else{
                 if(id > tab[annee - PREMIERE_ANNEE].nb_accidents){
@@ -54,13 +54,7 @@ void remplir(Annee tab[] , FILE* f){
 }
 
 // Fonction principale du mode YEAR_DATA
-int YEAR_DATA(char* nom, int titreInvalide){
-    FILE* f;
-    f = fopen(nom, "r");
-    if(f == NULL){
-        printf(ROUGE "Erreur : fichier %s introuvable !\n" REINITIALISER, nom);
-        return 1;
-    }
+int YEAR_DATA(FILE* f, int titreInvalide){
     printf(CURSEURCLIGNOTANT);
     afficherMenu(0, titreInvalide);
     Annee tab[20];

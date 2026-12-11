@@ -24,25 +24,36 @@ int main(int argc, char *argv[]) {
 	int titreInvalide = afficherTitre();
 
     char* FichierNom = nomFichier(argv[2]);
+    FILE* f;
+    f = fopen(FichierNom, "r");
+    if(f == NULL){
+        printf(ROUGE "Erreur : fichier %s introuvable !\n" REINITIALISER, FichierNom);
+        free(FichierNom);
+        printf("Fin du programme : %s\n", argv[1]);
+        return 1;
+    }
     if(strcmp(argv[1], "YEAR_DATA") == 0){
-        if(YEAR_DATA(FichierNom, titreInvalide)){
+        if(YEAR_DATA(f, titreInvalide)){
             printf("Fin du programme : %s\n", argv[1]);
+            fclose(f);
             return 0;
         }
     }
     else if(strcmp(argv[1], "AGE_DATA") == 0){
         printf("Lancement du programme : %s\n", argv[1]);
-        AGE_DATA(FichierNom);
+        AGE_DATA(f);
     }
     else if(strcmp(argv[1], "CRASH_DATA") == 0){
         printf("Lancement du programme : %s\n", argv[1]);
-        CRASH_DATA(FichierNom);
+        CRASH_DATA(f);
     }
     else{
         printf("Erreur : Commande inconnue !\n");
+        fclose(f);
         free(FichierNom);
         return 0;
     }
+    fclose(f);
     free(FichierNom);
     effacerTerminal();
     printf("Fin du programme : %s\n", argv[1]);

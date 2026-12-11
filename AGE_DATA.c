@@ -403,17 +403,8 @@ void libererAgeListe(ChaineAge* chainonAge){
 
 
 
-void AGE_DATA(char* nom){
-    FILE* f;
+void AGE_DATA(FILE* f){
     char ligne[85];
-
-    f = fopen(nom, "r");
-
-    if(f == NULL){
-        printf("Erreur : fichier introuvable\n");
-        return;
-    }
-
     int verif = 0;
     int verif2 = 0;
     int finAge,debutAge;
@@ -426,15 +417,14 @@ void AGE_DATA(char* nom){
         num++;
         if(num !=1){
             if(sscanf(ligne, "%d;%*d;%*d;%*d;%d;%*d;%d;%d;%*d",&anneeAccident, &typeUsager, &genre, &naissance)!=4){
-                printf("Ligne %d non valide!\n", num);
+                printf(ROUGE "Ligne %d non valide!\n" REINITIALISER, num);
             }
             else{
                 age = anneeAccident - naissance;
                 chainonAge = insertion(chainonAge,age,typeUsager,genre);
             }
         }
-    }
-    fclose(f); 
+    } 
     if(chainonAge == NULL){
         printf("Problème fichier.\n");
         return;
