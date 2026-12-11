@@ -123,10 +123,10 @@ CRASH* InsereCRASH(CRASH* pC, long long cle, VEHICULE* tete_vec, int* h) {
 	}
 
 	if(cle < pC->cle) {
-		return pC->fg = InsereCRASH(pC->fg,cle,tete_vec,h);
+		pC->fg = InsereCRASH(pC->fg,cle,tete_vec,h);
 		*h = -(*h);
 	}
-	else return pC->fd = InsereCRASH(pC->fd,cle,tete_vec,h);
+	else pC->fd = InsereCRASH(pC->fd,cle,tete_vec,h);
 
 	if(h!=0) {
 		pC->equilibre = pC->equilibre + *h;
