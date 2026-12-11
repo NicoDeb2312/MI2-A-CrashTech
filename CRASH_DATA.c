@@ -21,7 +21,7 @@ VEHICULE* creerVEHICULE(int vehicle_id, int ttype, VICTIME* tete_vic){
     return New;
 }
 
-CRASH* creerCRASH(int cle, VEHICULE* tete_vec){
+CRASH* creerCRASH(long long cle, VEHICULE* tete_vec){
     CRASH* New = malloc(sizeof(CRASH));
     if(New == NULL) exit(3);
     New->cle = cle;
@@ -73,12 +73,12 @@ CRASH* rotationDroite(CRASH* pA) {
 
 CRASH* doubleRotationGauche(CRASH* pA) {
 	if(pA==NULL) return NULL;
-	pA = rotationDroite(pA);
+	pA->fd = rotationDroite(pA->fd);
 	return rotationGauche(pA);
 }
 CRASH* doubleRotationDroite(CRASH* pA) {
 	if(pA==NULL) return NULL;
-	pA = rotationGauche(pA);
+	pA->fg = rotationGauche(pA->fg);
 	return rotationDroite(pA);
 }
 CRASH* equilibrerAVL(CRASH* pA) {
@@ -146,7 +146,7 @@ CRASH* rechercheCRASH(CRASH* pA, long long cle){
     CRASH* courant = pA;
     while(courant!=NULL){
         if(courant->cle > cle) courant = courant->fg;
-        if(courant->cle < cle) courant = courant->fd;
+        else if(courant->cle < cle) courant = courant->fd;
         else return courant;
     }
     return NULL;
