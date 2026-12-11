@@ -34,12 +34,10 @@ int main(int argc, char *argv[]) {
         printf("Lancement du programme : %s\n", argv[1]);
         AGE_DATA(FichierNom);
     }
-    /*
     else if(strcmp(argv[1], "CRASH_DATA") == 0){
         printf("Lancement du programme : %s\n", argv[1]);
         CRASH_DATA(FichierNom);
     }
-    */  
     else{
         printf("Erreur : Commande inconnue !\n");
         free(FichierNom);
