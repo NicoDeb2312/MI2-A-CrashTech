@@ -315,49 +315,28 @@ while(temps2 != NULL){
     temps2 = temps2->suivant;
 }
     // Calcul du dénominateur
-    if(genre == 1){
-    if(typeUsager == 0){
-        denominateur = totalhomme;
-    }
-    if(typeUsager == 1){
-        denominateur = totalconducth;
-    }
-    if(typeUsager == 2){
-        denominateur = totalpassagerh;
-    }
-    if(typeUsager == 3){
-        denominateur = totalpietonsh;
-    }
+if(genre == 1){
+    
+    if(typeUsager == 0) denominateur = totalhomme;
+    if(typeUsager == 1) denominateur = totalconducth;
+    if(typeUsager == 2) denominateur = totalpassagerh;
+    if(typeUsager == 3) denominateur = totalpietonsh;
 }
 
 if(genre == 2){
-    if(typeUsager == 0){
-        denominateur = totalfemme;
-    }
-    if(typeUsager == 1){
-        denominateur = totalconductf;
-    }
-    if(typeUsager == 2){
-        denominateur = totalpassagerf;
-    }
-    if(typeUsager == 3){
-        denominateur = totalpietonsf;
-    }
+
+    if(typeUsager == 0) denominateur = totalfemme;
+    if(typeUsager == 1) denominateur = totalconductf;
+    if(typeUsager == 2) denominateur = totalpassagerf;
+    if(typeUsager == 3) denominateur = totalpietonsf;
 }
 
 if(genre == 3){
-    if(typeUsager == 0){
-        denominateur = tot;
-    }
-    if(typeUsager == 1){
-        denominateur = totalconducth + totalconductf;
-    }
-    if(typeUsager == 2){
-        denominateur = totalpassagerh + totalpassagerf;
-    }
-    if(typeUsager == 3){
-        denominateur = totalpietonsh + totalpietonsf;
-    }
+
+    if(typeUsager == 0) denominateur = tot;
+    if(typeUsager == 1) denominateur = totalconducth + totalconductf;
+    if(typeUsager == 2) denominateur = totalpassagerh + totalpassagerf;
+    if(typeUsager == 3) denominateur = totalpietonsh + totalpietonsf;
 }
 
     if(denominateur == 0){
@@ -366,6 +345,7 @@ if(genre == 3){
     }
 
     if(genre == 1){//tous les hommes dans l'intervalle
+
         if(typeUsager == 0){
             stats = totinth / denominateur;
             printf("Les hommes entre %d et %d ans représentent %f des accidents.\n",debutAge,finAge,stats * 100);
@@ -458,23 +438,23 @@ void AGE_DATA(char* nom){
     int num = 0;
     int age,typeUsager,genre,naissance,anneeAccident;
 
-        while(fgets(ligne, 85, f) != NULL){
-            num++;
-                    if(num !=1){
-                            if(sscanf(ligne, "%d;%*d;%*d;%*d;%d;%*d;%d;%d;%*d",&anneeAccident, &typeUsager, &genre, &naissance)!=4){
-                            printf("Ligne %d non valide!\n", num);
+    while(fgets(ligne, 85, f) != NULL){
+        num++;
+        if(num !=1){
+            if(sscanf(ligne, "%d;%*d;%*d;%*d;%d;%*d;%d;%d;%*d",&anneeAccident, &typeUsager, &genre, &naissance)!=4){
+                printf("Ligne %d non valide!\n", num);
             }
-                    else{
-                            age = anneeAccident - naissance;
-                            chainonAge = insertion(chainonAge,age,typeUsager,genre);
+            else{
+                age = anneeAccident - naissance;
+                chainonAge = insertion(chainonAge,age,typeUsager,genre);
+            }
         }
     }
-}
-fclose(f); 
-        if(chainonAge == NULL){
-            printf("Problème fichier.\n");
-             return;
-}
+    fclose(f); 
+    if(chainonAge == NULL){
+        printf("Problème fichier.\n");
+        return;
+    }
 
 
 
