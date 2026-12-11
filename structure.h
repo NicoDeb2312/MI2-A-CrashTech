@@ -1,3 +1,7 @@
+#ifndef STRUCTURES_H
+#define STRUCTURES_H
+
+
 typedef struct Year{
     int year;
     int nb_crash;
@@ -13,3 +17,8 @@ typedef struct ChaineAge{
     InfoAge donnees;
     struct ChaineAge* suivant;
 }ChaineAge;
+
+
+void freeAgeList(ChaineAge* chainonage);
+
+#endif

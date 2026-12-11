@@ -439,9 +439,6 @@ void freeAgeList(ChaineAge* chainonage){
 }
 
 
-
-
-
 void AGE_DATA(char* name){
     FILE* f;
     char ligne[85];
@@ -506,9 +503,12 @@ if( choix == 1){
             if(verif != 1){
                 while (getchar() != '\n');
             }
-        }while(verif != 1 || age < 0);
+         
+        if(verif != 1){
+                    while (getchar() != '\n');
+       }
+    }while(verif != 1 || age < 0);
 }
-
 
 if(choix == 2){
     do{
