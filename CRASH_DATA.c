@@ -237,15 +237,22 @@ CRASH* CRASHAVL2(FILE* f){
 
 void CRASH_DATA(char* name){
     FILE* f;
-    long long cle=0;
+    long long cle=0, annee = 0;
+    int col_id =0;
     f = fopen(name, "r");
     if(f == NULL){
         printf("Erreur : fichier introuvable\n");
         return;
     }
     CRASH* C = CRASHAVL2(f);
-    printf("Quelle est l'année et l'ID de l'accident? (écrire sans espaces)\n");
-    scanf("%lld", &cle);
+    printf("Quelle est l'année de l'accident?\n");
+    scanf("%lld", &annee);
+    viderBuffer();
+    printf("Quelle est l'ID de l'accident?\n");
+    scanf("%d", &col_id);
+    annee *= 100000000;
+    cle = annee + col_id;
+    annee /= 100000000;
     viderBuffer();
     CRASH* pA = rechercheCRASH(C, cle);
     if(pA == NULL) {
@@ -254,6 +261,7 @@ void CRASH_DATA(char* name){
         return;
     }
     afficherVEHICULES(pA);
+    printf("\n");
 
     VEHICULE* pV = pA->tete_vec;
     while(pV!=NULL){
