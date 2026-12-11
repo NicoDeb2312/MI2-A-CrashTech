@@ -12,7 +12,7 @@ year_data.o : YEAR_DATA.c bibliotheque.h affichage.o
 age_data.o : AGE_DATA.c bibliotheque.h  affichage.o
 	gcc -c AGE_DATA.c -o age_data.o
 
-crash_data.o : CRASH_DATA.c bibliotheque.h 
+crash_data.o : CRASH_DATA.c bibliotheque.h affichage.o
 	gcc -c CRASH_DATA.c -o crash_data.o
 
 
