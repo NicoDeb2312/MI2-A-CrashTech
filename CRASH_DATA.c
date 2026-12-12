@@ -12,7 +12,7 @@ VICTIME* creerVICTIME(int annee, int type, int genre, int anneeNe, int gravite){
     return New;
 }
 
-VEHICULE* creerVEHICULE(int vehicle_id, int ttype, VICTIME* tete_vic){
+VEHICULE* creerVEHICULE(int vehicle_id, int ttype, VICTIME* tete_vic){                    //ttype = type de trajet (purpose)
     VEHICULE* New = malloc(sizeof(VEHICULE));
     if(New == NULL) exit(2);
     New->vehicule_id = vehicle_id;
@@ -97,9 +97,9 @@ CRASH* equilibrerAVL(CRASH* pA) {
 }                                                                                      // 1.2
 
 VICTIME* InsereVICTIME(VICTIME* pVi, int annee, int type, int genre, int anneeNe, int gravite) {         // 1.3 Fonctions pour remplir liste chainée/AVL
-    VICTIME* head = creerVICTIME(annee,type,genre,anneeNe,gravite);
-    head->suivant = pVi;
-    return head;
+    VICTIME* tete = creerVICTIME(annee,type,genre,anneeNe,gravite);
+    tete->suivant = pVi;
+    return tete;
 }
 
 VEHICULE* InsereVEHICULE(VEHICULE* pVe, int vehicule_id, int ttype, VICTIME* tete_vic) {
@@ -148,7 +148,7 @@ CRASH* InsereCRASH(CRASH* pC, long long cle, VEHICULE* tete_vec, int* h, CRASH**
 }                                                                                     // 1.3
 
 CRASH* rechercheCRASH(CRASH* pA, long long cle){                                      // 1.4 Fonctions de recherche AVL/liste chainee
-    CRASH* courant = pA;
+    CRASH* courant = pA;                                                              // avec l'id/cle on trouve le VEHICULE/CRASH respectivement
     while(courant!=NULL){
         if(courant->cle > cle) courant = courant->fg;
         else if(courant->cle < cle) courant = courant->fd;
@@ -167,7 +167,7 @@ VEHICULE* rechercheVEHICULE(VEHICULE* pV, int vec_id){
 }                                                                               // 1.4
 
 char* genreEcrit(int genre){                                                    // 1.5 Fonctions int -> char*
-    if(genre==1) return "homme";
+    if(genre==1) return "homme";                                                // plus comprehensible que 'Genre: 1'
     else if(genre==2) return "femme";
     else return "Non precisé";
 }
