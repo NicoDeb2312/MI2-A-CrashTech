@@ -94,7 +94,7 @@ CRASH* equilibrerAVL(CRASH* pA) {
 		return doubleRotationDroite(pA);
 	}
 	return pA;
-}                                                                                      //1.2
+}                                                                                      // 1.2
 
 VICTIME* InsereVICTIME(VICTIME* pVi, int annee, int type, int genre, int anneeNe, int gravite) {         // 1.3 Fonctions pour remplir liste chainée/AVL
     VICTIME* head = creerVICTIME(annee,type,genre,anneeNe,gravite);
@@ -206,8 +206,8 @@ void afficherVICTIMES(VEHICULE* pVe){
     }
 }                                                                              // 1.6
 
-
-CRASH* CRASHAVL2(FILE* f){                                                     
+                                                                               // 2. Fonctions realisatrices
+CRASH* CRASHAVL2(FILE* f){                                                     // 2.1 Fonction constructricve d'un AVL entier d'accidents
     CRASH* pC = NULL;
     long long cle = 0, annee = 0;
     int h=0, num=0, col_id =0, vec_id=0, type=0, genre=0, anneeNe=0, gravite=0, ttype=0;
@@ -236,9 +236,9 @@ CRASH* CRASHAVL2(FILE* f){
         } 
     }
     return pC;   
-}
+}                                                                               // 2.1
 
-void libererListeVictime(VICTIME* victime){
+void libererListeVictime(VICTIME* victime){                                     // 2.2 Fonctions pour liberer les pointeurs
 
     VICTIME* temp;
 
@@ -271,9 +271,9 @@ void libererCRASH(CRASH* pC) {
     libererListeVehicule(pC->tete_vec);
     // Libération du noeud de l'AVL
     free(pC);
-}
+}                                                                            // 2.2
 
-void CRASH_DATA(FILE* f){
+void CRASH_DATA(FILE* f){                                                    // 2.3 Fonction Finale: utilise tout pour construire, demander et afficher
     long long cle = 0;
     int col_id = 0;
     printf("Veuillez entrer une année entre %d et %d ou \"exit\" pour quitter ...\n", PREMIERE_ANNEE, DERNIERE_ANNEE);
@@ -327,4 +327,4 @@ void CRASH_DATA(FILE* f){
         }
         printf("\nVeuillez entrer une année entre %d et %d ou \"exit\" pour quitter ...\n", PREMIERE_ANNEE, DERNIERE_ANNEE);
     }
-}
+}                                                                            // 2.3
