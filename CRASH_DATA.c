@@ -1,6 +1,6 @@
 #include "bibliotheque.h"
-                                                                          // 1. Fonctions utilitaires
-VICTIME* creerVICTIME(int annee, int type, int genre, int anneeNe, int gravite){           // 1.1 Fonctions initialisatrices (age/birthyear a regler)
+                                                                                           // 1. Fonctions utilitaires
+VICTIME* creerVICTIME(int annee, int type, int genre, int anneeNe, int gravite){           // 1.1 Fonctions initialisatrices
     VICTIME* New = malloc(sizeof(VICTIME));
     if(New == NULL) exit(1);
     New->type = type;
@@ -33,7 +33,7 @@ CRASH* creerCRASH(long long cle, VEHICULE* tete_vec){
     return New;                                                            
 }                                                                          // 1.1
 
-int max(int x,int y) {
+int max(int x,int y) {                                                     // 1.2 Fonctions AVL
 	if(x>y) return x;
 	return y;
 }
@@ -94,9 +94,9 @@ CRASH* equilibrerAVL(CRASH* pA) {
 		return doubleRotationDroite(pA);
 	}
 	return pA;
-}
+}                                                                                      //1.2
 
-VICTIME* InsereVICTIME(VICTIME* pVi, int annee, int type, int genre, int anneeNe, int gravite) {         // 1.2 Fonctions pour remplir liste chainée/AVL
+VICTIME* InsereVICTIME(VICTIME* pVi, int annee, int type, int genre, int anneeNe, int gravite) {         // 1.3 Fonctions pour remplir liste chainée/AVL
     VICTIME* head = creerVICTIME(annee,type,genre,anneeNe,gravite);
     head->suivant = pVi;
     return head;
@@ -145,9 +145,9 @@ CRASH* InsereCRASH(CRASH* pC, long long cle, VEHICULE* tete_vec, int* h, CRASH**
 	}
 
 	return pC;
-}
+}                                                                                     // 1.3
 
-CRASH* rechercheCRASH(CRASH* pA, long long cle){
+CRASH* rechercheCRASH(CRASH* pA, long long cle){                                      // 1.4 Fonctions de recherche AVL/liste chainee
     CRASH* courant = pA;
     while(courant!=NULL){
         if(courant->cle > cle) courant = courant->fg;
@@ -164,8 +164,9 @@ VEHICULE* rechercheVEHICULE(VEHICULE* pV, int vec_id){
         else return courant;        
     }
     return NULL;
-}
-char* genreEcrit(int genre){
+}                                                                               // 1.4
+
+char* genreEcrit(int genre){                                                    // 1.5 Fonctions int -> char*
     if(genre==1) return "homme";
     else if(genre==2) return "femme";
     else return "Non precisé";
@@ -184,8 +185,9 @@ char* ttypeEcrit(int ttype){
     else if(ttype==4) return "Déplacement professionel";
     else if(ttype==5) return "Loisirs";
     else return "Autre type de trajet";
-}
-void afficherVEHICULES(CRASH* pC){
+}                                                                              // 1.5
+
+void afficherVEHICULES(CRASH* pC){                                             // 1.6 Fonctions d'affichage de liste chainee
     if(pC==NULL) return;
     VEHICULE* pVcourant = pC->tete_vec;
     printf("Voici la liste des véhicules impliqués\n");
@@ -202,10 +204,10 @@ void afficherVICTIMES(VEHICULE* pVe){
         printf("Genre :%s, Age :%d, Gravite de la blessure :%s\n", genreEcrit(pViCourant->genre), pViCourant->age, graviteEcrit(pViCourant->gravite));
         pViCourant = pViCourant->suivant;
     }
-}
+}                                                                              // 1.6
 
 
-CRASH* CRASHAVL2(FILE* f){
+CRASH* CRASHAVL2(FILE* f){                                                     
     CRASH* pC = NULL;
     long long cle = 0, annee = 0;
     int h=0, num=0, col_id =0, vec_id=0, type=0, genre=0, anneeNe=0, gravite=0, ttype=0;
