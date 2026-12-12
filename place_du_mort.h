@@ -1,0 +1,1 @@
+void PLACE_DU_MORT(FILE* f);

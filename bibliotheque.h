@@ -11,4 +11,5 @@
 #include "year_data.h"
 #include "age_data.h"
 #include "crash_data.h"
+#include "place_du_mort.h"
 #include "affichage.h"

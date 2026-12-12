@@ -1,8 +1,9 @@
 #include "bibliotheque.h"
                                                                                            // 1. Fonctions utilitaires
-VICTIME* creerVICTIME(int annee, int type, int genre, int anneeNe, int gravite){           // 1.1 Fonctions initialisatrices
+VICTIME* creerVICTIME(int annee, int emplacement, int type, int genre, int anneeNe, int gravite){           // 1.1 Fonctions initialisatrices
     VICTIME* New = malloc(sizeof(VICTIME));
     if(New == NULL) exit(1);
+    New->emplacement = emplacement;
     New->type = type;
     New->genre = genre;
     if(anneeNe>annee) New->age = -1;
@@ -96,8 +97,8 @@ CRASH* equilibrerAVL(CRASH* pA) {
 	return pA;
 }                                                                                      // 1.2
 
-VICTIME* InsereVICTIME(VICTIME* pVi, int annee, int type, int genre, int anneeNe, int gravite) {         // 1.3 Fonctions pour remplir liste chainée/AVL
-    VICTIME* tete = creerVICTIME(annee,type,genre,anneeNe,gravite);
+VICTIME* InsereVICTIME(VICTIME* pVi, int annee, int emplacement, int type, int genre, int anneeNe, int gravite) {         // 1.3 Fonctions pour remplir liste chainée/AVL
+    VICTIME* tete = creerVICTIME(annee,emplacement,type,genre,anneeNe,gravite);
     tete->suivant = pVi;
     return tete;
 }
@@ -210,7 +211,7 @@ void afficherVICTIMES(VEHICULE* pVe){
 CRASH* CRASHAVL2(FILE* f){                                                     // 2.1 Fonction constructricve d'un AVL entier d'accidents
     CRASH* pC = NULL;
     long long cle = 0, annee = 0;
-    int h=0, num=0, col_id =0, vec_id=0, type=0, genre=0, anneeNe=0, gravite=0, ttype=0;
+    int h=0, num=0, col_id =0, vec_id=0, emplacement=0, type=0, genre=0, anneeNe=0, gravite=0, ttype=0;
     
     char ligne[128];
     if(f == NULL){
@@ -221,7 +222,7 @@ CRASH* CRASHAVL2(FILE* f){                                                     /
     while(fgets(ligne, 128, f) != NULL){
         num++;
         if(num == 1) continue;
-        if(sscanf(ligne, "%lld;%d;%d;%*d;%d;%d;%d;%d;%d", &annee, &col_id, &vec_id, &type, &gravite, &genre, &anneeNe, &ttype) != 8){
+        if(sscanf(ligne, "%lld;%d;%d;%d;%d;%d;%d;%d;%d", &annee, &col_id, &vec_id, &emplacement, &type, &gravite, &genre, &anneeNe, &ttype) != 9){
             printf(ROUGE "Ligne %d non valide!\n" REINITIALISER, num);
         }
         else{
@@ -232,7 +233,7 @@ CRASH* CRASHAVL2(FILE* f){                                                     /
         if(pV==NULL) pA->tete_vec = InsereVEHICULE(pA->tete_vec, vec_id, ttype, NULL);
         pV = rechercheVEHICULE(pA->tete_vec, vec_id);
         if(ttype > 0 && pV->ttype <= 0) pV->ttype = ttype;
-        pV->tete_vic = InsereVICTIME(pV->tete_vic, annee, type, genre, anneeNe, gravite);
+        pV->tete_vic = InsereVICTIME(pV->tete_vic, annee, emplacement, type, genre, anneeNe, gravite);
         } 
     }
     return pC;   

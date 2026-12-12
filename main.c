@@ -47,6 +47,10 @@ int main(int argc, char *argv[]) {
         printf("Lancement du programme : %s\n", argv[1]);
         CRASH_DATA(f);
     }
+    else if(strcmp(argv[1], "PLACE_DU_MORT") == 0){
+        printf("Lancement du programme : %s\n", argv[1]);
+        PLACE_DU_MORT(f);
+    }
     else{
         printf("Erreur : Commande inconnue !\n");
         fclose(f);

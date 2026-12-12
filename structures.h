@@ -16,6 +16,7 @@ typedef struct ChaineAge{
 }ChaineAge;
 
 typedef struct VICTIME{
+    int emplacement;
     int type;
     int genre;
     int age;
