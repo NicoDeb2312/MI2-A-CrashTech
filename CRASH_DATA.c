@@ -319,10 +319,11 @@ void CRASH_DATA(FILE* f){                                                    // 
         }while(verif != 1 || col_id < 0);
         afficherVEHICULES(pA);
         printf("\n");
-
+        printf("\n");
         VEHICULE* pV = pA->tete_vec;
         while(pV!=NULL){
             afficherVICTIMES(pV);
+            printf("\n");
             pV = pV->suivant;
         }
         printf("\nVeuillez entrer une année entre %d et %d ou \"exit\" pour quitter ...\n", PREMIERE_ANNEE, DERNIERE_ANNEE);
